@@ -992,9 +992,11 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
   background: var(--t-carte); border: 1px solid var(--t-filet); transition: border-color .25s, transform .25s;
 }
 .guide-carte:hover { border-color: var(--rouge-bouton); transform: translateY(-2px) }
-.guide-carte h2 { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.2; text-wrap: balance }
+.guide-carte h2, .guide-carte h3 { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.2; text-wrap: balance }
 .guide-carte p { color: var(--t-doux); font-size: 16px; line-height: 1.55 }
 .guide-carte .lien-fleche { margin-top: 6px }
+.guide-date { color: var(--t-doux); font-size: 14px }
+.guides-rubrique { margin-bottom: 24px }
 
 .guide-tete h1 { max-width: 22ch; text-wrap: balance }
 .guide-maj { font-size: 14px; color: var(--t-tenu) }
