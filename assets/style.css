@@ -42,6 +42,16 @@
   --parchemin: #F5F5F7;
   --encre: #1D1D1F;
 
+  /*  Les surfaces. Le theme sombre ne redefinit QUE ces variables : un
+      nouveau composant doit les lire, jamais ecrire un blanc en dur.  */
+  --rouge-icone: var(--rouge-bouton);
+  --s-fond: #FFFFFF; --s-carte: #FFFFFF; --s-gris: #F5F5F7; --s-gris-2: #FAFAFB; --s-creux: #F7F7F9; --s-trait: #F0F0F3;
+  --s-texte: #1D1D1F; --s-doux: #6E6E73; --s-doux-fort: #515154;
+  --s-filet: #E8E8ED; --s-filet-fort: #DEDEE3; --s-bord: #C7C7CC; --s-bord-survol: #8E8E93;
+  --s-rose: #FDECEA; --s-rose-pale: #FFF4F3; --s-rose-bord: #F6D5D2; --s-lueur: #FFE7E5;
+  --s-vert: #1C7A45; --s-vert-fond: #E9F7EE; --s-vert-bord: #CDE8D4;
+  --s-verre: rgba(255, 255, 255, .92); --s-point: rgba(29, 29, 31, .08); --s-anneau: rgba(255, 255, 255, .7);
+
   --titre: 'Clash Display', 'Helvetica Neue', Arial, sans-serif;
   --texte: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
@@ -55,13 +65,13 @@
 
 /* --- Les tuiles ----------------------------------------------------- */
 .tuile-claire, body {
-  --t-fond: #FFFFFF; --t-texte: #1D1D1F; --t-doux: #6E6E73; --t-tenu: #737378;   /* #86868B ne faisait que 3,6:1 */
-  --t-filet: #E5E5EA; --t-carte: #F5F5F7; --t-carte-bord: transparent;
+  --t-fond: var(--s-fond); --t-texte: var(--s-texte); --t-doux: var(--s-doux); --t-tenu: var(--s-doux);   /* #86868B ne faisait que 3,6:1 */
+  --t-filet: var(--s-filet); --t-carte: var(--s-gris); --t-carte-bord: transparent;
   --t-action: var(--rouge-texte);
 }
 .tuile-parchemin {
-  --t-fond: #F5F5F7; --t-texte: #1D1D1F; --t-doux: #6E6E73; --t-tenu: #737378;
-  --t-filet: #DEDEE3; --t-carte: #FFFFFF; --t-carte-bord: transparent;
+  --t-fond: var(--s-gris); --t-texte: var(--s-texte); --t-doux: var(--s-doux); --t-tenu: var(--s-doux);
+  --t-filet: var(--s-filet-fort); --t-carte: var(--s-carte); --t-carte-bord: transparent;
   --t-action: var(--rouge-texte);
 }
 .tuile-sombre, .entete, .pied, .page-tete {
@@ -411,7 +421,7 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .formulaire .bt { justify-self: start }
 .formulaire-etat { font-size: 15.5px }
 .formulaire-etat:empty { display: none }
-.formulaire-etat[data-etat="ok"] { color: #1F8A4C }
+.formulaire-etat[data-etat="ok"] { color: var(--s-vert) }
 .formulaire-etat[data-etat="erreur"] { color: var(--t-action) }
 .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
 
@@ -467,7 +477,7 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 /* =====================================================================
    PAGE SERVICE — version claire (2026-09-13)
    ===================================================================== */
-.service-tete { background: linear-gradient(#FFFFFF, #F5F5F7); padding: clamp(56px, 8vw, 104px) 0 clamp(64px, 8vw, 110px); border-bottom: 1px solid #E5E5EA }
+.service-tete { background: linear-gradient(var(--s-fond), var(--s-gris)); padding: clamp(56px, 8vw, 104px) 0 clamp(64px, 8vw, 110px); border-bottom: 1px solid var(--s-filet) }
 .service-grille { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .8fr); gap: clamp(36px, 6vw, 88px); align-items: center }
 @media (max-width: 920px) { .service-grille { grid-template-columns: 1fr } }
 .service-intro { display: grid; gap: 20px; justify-items: start }
@@ -477,7 +487,7 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 /*  L'encadre de resume : blanc, net, la seule carte de l'en-tete.  */
 .resume {
   display: grid; gap: 14px; padding: clamp(28px, 3vw, 36px);
-  background: #fff; border: 1px solid #E5E5EA; border-radius: 24px;
+  background: var(--s-carte); border: 1px solid var(--s-filet); border-radius: 24px;
   box-shadow: 0 24px 60px -30px rgba(29, 29, 31, .25);
 }
 .resume-etiquette { font-size: 13.5px; color: var(--t-tenu) }
@@ -486,7 +496,7 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .resume-prix b.resume-devis { font-size: clamp(34px, 3vw, 44px); letter-spacing: -.035em }
 .resume-prix span { font-size: 16px; color: var(--t-doux) }
 .resume-note { font-size: 14px; color: var(--t-tenu); margin-top: -6px }
-.resume .coches { padding-top: 16px; border-top: 1px solid #E5E5EA }
+.resume .coches { padding-top: 16px; border-top: 1px solid var(--s-filet) }
 .resume-bt { width: 100%; margin-top: 6px; white-space: normal; text-align: center }
 
 /*  Les coches : ce qui est compris.  */
@@ -528,22 +538,22 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .grille-services li { display: flex }
 .carte-service {
   position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%;
-  padding: 26px 24px 58px; background: #fff; border: 1px solid #E5E5EA; border-radius: 20px;
+  padding: 26px 24px 58px; background: var(--s-carte); border: 1px solid var(--s-filet); border-radius: 20px;
   transition: border-color .25s, box-shadow .25s, transform .25s var(--ressort);
 }
 .carte-service:hover {
-  border-color: color-mix(in srgb, var(--rouge-bouton) 45%, #E5E5EA);
+  border-color: color-mix(in srgb, var(--rouge-bouton) 45%, var(--s-filet));
   box-shadow: 0 18px 40px -24px rgba(29, 29, 31, .35); transform: translateY(-3px);
 }
 .carte-icone {
   display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 8px;
-  border-radius: 12px; background: #FDECEA; color: var(--rouge-bouton);
+  border-radius: 12px; background: var(--s-rose); color: var(--rouge-icone);
 }
 .carte-icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
-.carte-titre { font-family: var(--titre); font-weight: 600; font-size: 21px; letter-spacing: -.02em; line-height: 1.15; color: #1D1D1F }
-.carte-note { font-size: 15.5px; line-height: 1.45; color: #6E6E73 }
+.carte-titre { font-family: var(--titre); font-weight: 600; font-size: 21px; letter-spacing: -.02em; line-height: 1.15; color: var(--s-texte) }
+.carte-note { font-size: 15.5px; line-height: 1.45; color: var(--s-doux) }
 .carte-fleche {
-  position: absolute; left: 24px; bottom: 22px; font-size: 18px; color: var(--rouge-bouton);
+  position: absolute; left: 24px; bottom: 22px; font-size: 18px; color: var(--rouge-icone);
   transition: transform .3s var(--ressort);
 }
 .carte-service:hover .carte-fleche { transform: translateX(6px) }
@@ -565,23 +575,24 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
    mot du titre. Les boutons principaux passent a l'encre.
    ===================================================================== */
 .direction-blanc .tuile-sombre, .direction-blanc .entete, .direction-blanc .pied, .direction-blanc .page-tete {
-  --t-fond: #FFFFFF; --t-texte: #1D1D1F; --t-doux: #6E6E73; --t-tenu: #737378;
-  --t-filet: #E8E8ED; --t-carte: #F5F5F7; --t-carte-bord: transparent; --t-action: var(--rouge-texte);
+  --t-fond: var(--s-fond); --t-texte: var(--s-texte); --t-doux: var(--s-doux); --t-tenu: var(--s-doux);
+  --t-filet: var(--s-filet); --t-carte: var(--s-gris); --t-carte-bord: transparent; --t-action: var(--rouge-texte);
 }
-.direction-blanc #methode { --t-fond: #FAFAFB; --t-carte: #FFFFFF; --t-carte-bord: #ECECF0 }
-.direction-blanc html, html.direction-blanc { background: #fff }
+.direction-blanc #methode { --t-fond: var(--s-gris-2); --t-carte: var(--s-carte); --t-carte-bord: var(--s-filet) }
+.direction-blanc html, html.direction-blanc { background: var(--s-fond) }
 
 /* L'entete : blanche, un filet fin, texte encre. */
-.direction-blanc .entete { background: rgba(255, 255, 255, .92); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); border-bottom: 1px solid #ECECF0 }
-.direction-blanc .nav-lien { color: #515154 }
-.direction-blanc .nav-lien:hover, .direction-blanc .nav-lien.actif { color: #1D1D1F }
-.direction-blanc .nav-panneau { background: #fff; border-color: #E8E8ED; box-shadow: 0 24px 60px -24px rgba(29, 29, 31, .25) }
-.direction-blanc .nav-panneau b { color: #1D1D1F }
-.direction-blanc .nav-panneau span { color: #6E6E73 }
-.direction-blanc .nav-panneau a:hover { background: #F5F5F7 }
-.direction-blanc .burger { color: #1D1D1F }
-.direction-blanc .menu-mobile { background: #fff; border-top-color: #ECECF0 }
-.direction-blanc .menu-mobile a:not(.bt) { color: #1D1D1F; border-bottom-color: #ECECF0 }
+.direction-blanc .entete { background: var(--s-verre); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); border-bottom: 1px solid var(--s-filet) }
+.direction-blanc .nav-lien { color: var(--s-doux-fort) }
+.direction-blanc .nav-lien:hover, .direction-blanc .nav-lien.actif { color: var(--s-texte) }
+.direction-blanc .nav-panneau { background: var(--s-carte); border-color: var(--s-filet); box-shadow: 0 24px 60px -24px rgba(29, 29, 31, .25) }
+.direction-blanc .nav-panneau b { color: var(--s-texte) }
+.direction-blanc .nav-panneau a[aria-current="page"] b { color: var(--rouge-texte) }
+.direction-blanc .nav-panneau span { color: var(--s-doux) }
+.direction-blanc .nav-panneau a:hover { background: var(--s-gris) }
+.direction-blanc .burger { color: var(--s-texte) }
+.direction-blanc .menu-mobile { background: var(--s-carte); border-top-color: var(--s-filet) }
+.direction-blanc .menu-mobile a:not(.bt) { color: var(--s-texte); border-bottom-color: var(--s-filet) }
 
 /* Les boutons principaux : a l'encre. Le rouge reste sur les details. */
 .direction-blanc .bt-plein { background: #1D1D1F; color: #fff }
@@ -591,26 +602,26 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 
 /* Le hero : typographique, avec une lueur rouge a peine visible. */
 .direction-blanc .hero { padding: clamp(96px, 16vh, 180px) 0 clamp(96px, 14vh, 160px); background:
-  radial-gradient(60% 55% at 50% 0%, rgba(232, 40, 30, .07), transparent 70%), #fff }
+  radial-gradient(60% 55% at 50% 0%, rgba(232, 40, 30, .07), transparent 70%), var(--s-fond) }
 .direction-blanc .hero h1 { max-width: 15ch }
 
 /* Le pied : gris tres clair, texte encre. */
-.direction-blanc .pied { background: #F5F5F7; border-top: 1px solid #ECECF0 }
+.direction-blanc .pied { background: var(--s-gris); border-top: 1px solid var(--s-filet) }
 .direction-blanc .pied-col a:hover, .direction-blanc .pied-bas a:hover { color: var(--rouge-texte) }
 
 /* La bande de fin : plus de degrade rouge. Un fond blanc, un filet
    rouge fin au-dessus, le numero en rouge. */
-.direction-blanc .appel { background: #fff; color: #1D1D1F; border-top: 1px solid #ECECF0; position: relative }
+.direction-blanc .appel { background: var(--s-fond); color: var(--s-texte); border-top: 1px solid var(--s-filet); position: relative }
 .direction-blanc .appel::before { content: ''; position: absolute; top: -1px; left: 50%; width: 64px; height: 3px; transform: translateX(-50%); background: var(--rouge); border-radius: 0 0 3px 3px }
 .direction-blanc .appel-in { justify-items: center; text-align: center }
-.direction-blanc .appel h2 { color: #1D1D1F; margin-inline: auto }
-.direction-blanc .appel .chapo { color: #6E6E73 }
+.direction-blanc .appel h2 { color: var(--s-texte); margin-inline: auto }
+.direction-blanc .appel .chapo { color: var(--s-doux) }
 .direction-blanc .appel-bas { justify-content: center }
 .direction-blanc .appel-tel { color: var(--rouge-texte) }
 .direction-blanc .appel .bt-plein { background: #1D1D1F; color: #fff }
 
 /* L'en-tete des pages service garde son degrade, sans le filet sombre. */
-.direction-blanc .service-tete { background: linear-gradient(#FFFFFF, #FAFAFB) }
+.direction-blanc .service-tete { background: linear-gradient(var(--s-fond), var(--s-gris-2)) }
 
 
 /* =====================================================================
@@ -626,10 +637,10 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .direction-blanc .appel .bt-plein:hover { background: #BF1F15 }
 .direction-blanc .entete-cta svg { color: #fff }
 .direction-blanc .bt-nu { border-color: var(--rouge-bouton); color: var(--rouge-texte); opacity: 1 }
-.direction-blanc .bt-nu:hover { background: #FDECEA }
+.direction-blanc .bt-nu:hover { background: var(--s-rose) }
 .direction-blanc .filtre[aria-pressed="true"] { background: var(--rouge-bouton); border-color: var(--rouge-bouton); color: #fff }
 .direction-blanc .burger span { background: var(--rouge-bouton) }
-.direction-blanc .marque b { color: #1D1D1F }
+.direction-blanc .marque b { color: var(--s-texte) }
 
 
 /* =====================================================================
@@ -639,14 +650,14 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
    ===================================================================== */
 
 /* --- Hero --------------------------------------------------------------- */
-.hc { position: relative; padding: clamp(40px, 7vh, 88px) 0 clamp(96px, 12vh, 140px); overflow: hidden; background: #fff }
+.hc { position: relative; padding: clamp(40px, 7vh, 88px) 0 clamp(96px, 12vh, 140px); overflow: hidden; background: var(--s-fond) }
 /*  Le fond : une trame de points tres fine qui s'efface vers le bas, et
     une lueur rouge derriere l'objet.  */
 .hc-fond {
   position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(42% 60% at 76% 46%, rgba(232, 40, 30, .13), transparent 70%),
-    radial-gradient(circle at 1px 1px, rgba(29, 29, 31, .09) 1px, transparent 0) 0 0 / 26px 26px;
+    radial-gradient(circle at 1px 1px, var(--s-point) 1px, transparent 0) 0 0 / 26px 26px;
   -webkit-mask-image: linear-gradient(#000 55%, transparent);
           mask-image: linear-gradient(#000 55%, transparent);
 }
@@ -655,12 +666,12 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .hc-texte { display: grid; gap: 24px; justify-items: start }
 .hc-badge {
   display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px;
-  background: #fff; border: 1px solid #F0D5D2; border-radius: 999px;
-  font-size: 14px; font-weight: 500; color: #1D1D1F; box-shadow: 0 6px 20px -12px rgba(232, 40, 30, .45);
+  background: var(--s-carte); border: 1px solid var(--s-rose-bord); border-radius: 999px;
+  font-size: 14px; font-weight: 500; color: var(--s-texte); box-shadow: 0 6px 20px -12px rgba(232, 40, 30, .45);
 }
 .hc-point { width: 8px; height: 8px; border-radius: 50%; background: var(--rouge); box-shadow: 0 0 0 4px rgba(232, 40, 30, .16); animation: pouls 2.4s ease-in-out infinite }
 @keyframes pouls { 50% { box-shadow: 0 0 0 7px rgba(232, 40, 30, 0) } }
-.hc-titre { font-size: clamp(44px, 5.8vw, 86px); line-height: 1; letter-spacing: -.04em; font-weight: 600; color: #1D1D1F; max-width: 13ch }
+.hc-titre { font-size: clamp(44px, 5.8vw, 86px); line-height: 1; letter-spacing: -.04em; font-weight: 600; color: var(--s-texte); max-width: 13ch }
 /*  Le souligne : un trait rouge peint sous les mots, legerement incline,
     comme un coup de feutre. En fond (et non en `text-decoration`) pour
     qu'il suive le retour a la ligne.  */
@@ -669,13 +680,13 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
   background: linear-gradient(transparent 78%, rgba(232, 40, 30, .2) 78%, rgba(232, 40, 30, .2) 94%, transparent 94%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .04em;
 }
-.hc-chapo { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; color: #515154; max-width: 44ch }
+.hc-chapo { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; color: var(--s-doux-fort); max-width: 44ch }
 .hc-actions { display: flex; flex-wrap: wrap; gap: 12px }
 .hc-coches { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 4px }
-.hc-coches li { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #515154 }
+.hc-coches li { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--s-doux-fort) }
 .hc-coches svg, .liste-coches svg {
   width: 20px; height: 20px; padding: 4px; border-radius: 50%; flex: none;
-  background: #FDECEA; fill: none; stroke: var(--rouge-bouton); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  background: var(--s-rose); fill: none; stroke: var(--rouge-icone); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
 }
 .hc-visuel { position: relative }
 /*  L'objet : carre, sans voile (le voile vers le noir etait celui de la
@@ -689,25 +700,25 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .confiance {
   position: relative; z-index: 2; margin-top: calc(-1 * clamp(56px, 7vh, 84px));
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #fff; border: 1px solid #ECECF0; border-radius: 24px;
+  background: var(--s-carte); border: 1px solid var(--s-filet); border-radius: 24px;
   box-shadow: 0 30px 70px -40px rgba(29, 29, 31, .35);
 }
 .confiance li { display: flex; align-items: center; gap: 14px; padding: 26px 24px }
-.confiance li + li { border-left: 1px solid #ECECF0 }
+.confiance li + li { border-left: 1px solid var(--s-filet) }
 .confiance svg {
   width: 46px; height: 46px; padding: 12px; flex: none; border-radius: 14px;
   background: var(--rouge-bouton); fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
 }
-.confiance b { display: block; font-size: 16px; font-weight: 600; color: #1D1D1F }
-.confiance span { display: block; font-size: 14px; color: #6E6E73 }
+.confiance b { display: block; font-size: 16px; font-weight: 600; color: var(--s-texte) }
+.confiance span { display: block; font-size: 14px; color: var(--s-doux) }
 @media (max-width: 1000px) {
   .confiance { grid-template-columns: 1fr 1fr }
   .confiance li:nth-child(3) { border-left: 0 }
-  .confiance li:nth-child(n+3) { border-top: 1px solid #ECECF0 }
+  .confiance li:nth-child(n+3) { border-top: 1px solid var(--s-filet) }
 }
 @media (max-width: 560px) {
   .confiance { grid-template-columns: 1fr }
-  .confiance li + li { border-left: 0; border-top: 1px solid #ECECF0 }
+  .confiance li + li { border-left: 0; border-top: 1px solid var(--s-filet) }
   .confiance li { padding: 18px 20px }
 }
 
@@ -718,7 +729,7 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 @media (max-width: 960px) { .duo-grille, .duo-inverse { grid-template-columns: 1fr } }
 .duo-texte { display: grid; gap: 20px; justify-items: start }
 .duo-texte .titre-1 { font-size: clamp(34px, 4vw, 58px) }
-.lead { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; color: #1D1D1F }
+.lead { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; color: var(--s-texte) }
 
 /*  Le grand bloc rouge : la couleur pleine qui donne du poids a la page. */
 .bloc-rouge {
@@ -743,29 +754,29 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 
 /* --- Liste a coches ------------------------------------------------------ */
 .liste-coches { display: grid; gap: 14px; margin-top: 6px }
-.liste-coches li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; color: #1D1D1F }
+.liste-coches li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; color: var(--s-texte) }
 .liste-coches svg { margin-top: 2px }
 
 /* --- La maquette de l'espace client ---------------------------------------- */
 .maquette {
-  background: #fff; border: 1px solid #E8E8ED; border-radius: 22px; overflow: hidden;
-  box-shadow: 0 50px 90px -50px rgba(29, 29, 31, .45), 0 0 0 10px #F5F5F7;
+  background: var(--s-carte); border: 1px solid var(--s-filet); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 50px 90px -50px rgba(29, 29, 31, .45), 0 0 0 10px var(--s-gris);
   transform: rotate(-1.5deg);
 }
-.maquette-barre { display: flex; align-items: center; gap: 7px; padding: 14px 18px; border-bottom: 1px solid #F0F0F3; background: #FAFAFB }
-.maquette-barre i { width: 10px; height: 10px; border-radius: 50%; background: #E5E5EA }
+.maquette-barre { display: flex; align-items: center; gap: 7px; padding: 14px 18px; border-bottom: 1px solid var(--s-filet); background: var(--s-gris-2) }
+.maquette-barre i { width: 10px; height: 10px; border-radius: 50%; background: var(--s-trait) }
 .maquette-barre i:first-child { background: #FF6159 }
 .maquette-barre span { margin-left: 10px; font-size: 13px; color: #86868B }
 .maquette-corps { padding: 26px 26px 30px; display: grid; gap: 20px }
-.maquette-titre { font-family: var(--titre); font-weight: 600; font-size: 22px; color: #1D1D1F }
+.maquette-titre { font-family: var(--titre); font-weight: 600; font-size: 22px; color: var(--s-texte) }
 .maquette-tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
-.maquette-tuiles div { display: grid; gap: 12px; padding: 16px; border-radius: 14px; background: #F7F7F9 }
-.maquette-tuiles span { font-size: 13px; color: #6E6E73 }
-.barre-v { display: block; height: 70px; border-radius: 8px; background: #EDEDF1; position: relative; overflow: hidden }
+.maquette-tuiles div { display: grid; gap: 12px; padding: 16px; border-radius: 14px; background: var(--s-creux) }
+.maquette-tuiles span { font-size: 13px; color: var(--s-doux) }
+.barre-v { display: block; height: 70px; border-radius: 8px; background: var(--s-trait); position: relative; overflow: hidden }
 .barre-v::after { content: ''; position: absolute; inset: auto 0 0; height: var(--h); background: linear-gradient(#FF5A4E, #E8281E); border-radius: 8px }
 .maquette-courbe { width: 100%; height: 90px }
 .maquette-lignes { display: grid; gap: 10px }
-.maquette-lignes i { display: block; height: 10px; border-radius: 6px; background: #EFEFF3 }
+.maquette-lignes i { display: block; height: 10px; border-radius: 6px; background: var(--s-trait) }
 @media (max-width: 960px) { .maquette { transform: none; max-width: 520px; margin-inline: auto; width: 100% } }
 
 /* --- La frise de la methode ------------------------------------------------ */
@@ -774,12 +785,12 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .frise li { position: relative; display: grid; gap: 12px; justify-items: center; text-align: center }
 .frise-n {
   display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
-  background: #fff; border: 2px solid var(--rouge-bouton); color: var(--rouge-texte);
-  font-family: var(--titre); font-weight: 600; font-size: 22px; box-shadow: 0 0 0 8px #F5F5F7;
+  background: var(--s-carte); border: 2px solid var(--rouge-bouton); color: var(--rouge-texte);
+  font-family: var(--titre); font-weight: 600; font-size: 22px; box-shadow: 0 0 0 8px var(--s-gris);
 }
 .frise li:first-child .frise-n { background: var(--rouge-bouton); color: #fff }
 .frise h3 { font-size: 21px; letter-spacing: -.02em; margin-top: 8px }
-.frise p { font-size: 15.5px; color: #6E6E73; max-width: 26ch }
+.frise p { font-size: 15.5px; color: var(--s-doux); max-width: 26ch }
 @media (max-width: 900px) {
   .frise { grid-template-columns: 1fr; gap: 26px; max-width: 520px; margin-inline: auto }
   .frise::before { top: 28px; bottom: 28px; left: 27px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(#E8281E 0 10px, transparent 10px 18px) }
@@ -794,18 +805,18 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 @media (max-width: 640px) { .offres-c { grid-template-columns: 1fr; max-width: 560px } }
 .offre-c {
   display: grid; gap: 14px; align-content: start; padding: 34px 30px;
-  background: #fff; border: 1px solid #ECECF0; border-radius: 26px;
+  background: var(--s-carte); border: 1px solid var(--s-filet); border-radius: 26px;
   transition: border-color .25s, box-shadow .25s, transform .25s var(--ressort);
 }
-.offre-c:hover { border-color: #F2B8B3; box-shadow: 0 30px 60px -36px rgba(232, 40, 30, .45); transform: translateY(-4px) }
+.offre-c:hover { border-color: var(--s-rose-bord); box-shadow: 0 30px 60px -36px rgba(232, 40, 30, .45); transform: translateY(-4px) }
 .offre-c h3 { font-size: 22px; letter-spacing: -.02em }
 .offre-c-prix { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
 .offre-c-prix b { font-family: var(--titre); font-weight: 600; font-size: clamp(54px, 5vw, 70px); letter-spacing: -.05em; line-height: 1; color: var(--rouge-texte) }
-.offre-c-prix span { font-size: 15px; color: #6E6E73 }
+.offre-c-prix span { font-size: 15px; color: var(--s-doux) }
 .offre-c .bt { justify-self: start; margin-top: 8px; min-height: 44px; padding: 0 20px; font-size: 15px }
 
 /* --- L'appel final : un bloc rouge plein, arrondi ------------------------------ */
-.direction-blanc .appel { background: #fff; border-top: 0; padding: clamp(40px, 6vw, 80px) 0 clamp(80px, 9vw, 120px) }
+.direction-blanc .appel { background: var(--s-fond); border-top: 0; padding: clamp(40px, 6vw, 80px) 0 clamp(80px, 9vw, 120px) }
 .direction-blanc .appel::before { content: none }
 .direction-blanc .appel-in {
   position: relative; overflow: hidden; justify-items: center; text-align: center;
@@ -821,24 +832,24 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .direction-blanc .appel h2 { color: #fff }
 .direction-blanc .appel .chapo { color: rgba(255, 255, 255, .88) }
 .direction-blanc .appel-tel { color: #fff }
-.direction-blanc .appel .bt-plein { background: #fff; color: var(--rouge-texte) }
+.direction-blanc .appel .bt-plein { background: #fff; color: #CF2219 }
 .direction-blanc .appel .bt-plein:hover { background: #FFF1F0 }
 
 /* --- En-tetes des pages interieures : meme trame que le hero ---------------------- */
 .direction-blanc .page-tete { position: relative; overflow: hidden;
   background:
     radial-gradient(50% 70% at 50% 0%, rgba(232, 40, 30, .09), transparent 70%),
-    radial-gradient(circle at 1px 1px, rgba(29, 29, 31, .07) 1px, transparent 0) 0 0 / 26px 26px, #fff }
+    radial-gradient(circle at 1px 1px, var(--s-point) 1px, transparent 0) 0 0 / 26px 26px, var(--s-fond) }
 .direction-blanc .service-tete {
   background:
     radial-gradient(40% 70% at 85% 30%, rgba(232, 40, 30, .09), transparent 70%),
-    radial-gradient(circle at 1px 1px, rgba(29, 29, 31, .07) 1px, transparent 0) 0 0 / 26px 26px, #fff }
+    radial-gradient(circle at 1px 1px, var(--s-point) 1px, transparent 0) 0 0 / 26px 26px, var(--s-fond) }
 
 
 /* =====================================================================
    L'OUTIL INCLUS (2026-09-13) — l'argument des 49 €/mois
    ===================================================================== */
-.outil { position: relative; overflow: hidden; background: linear-gradient(#fff, #FBF5F4 60%, #fff); padding-top: clamp(96px, 12vw, 160px) }
+.outil { position: relative; overflow: hidden; background: linear-gradient(var(--s-fond), var(--s-rose-pale) 60%, var(--s-fond)); padding-top: clamp(96px, 12vw, 160px) }
 .outil-pastille {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
   background: var(--rouge-bouton); color: #fff; font-size: 14px; font-weight: 600;
@@ -851,49 +862,49 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .outil-scene { position: relative; padding: 30px 30px 60px 0 }
 @media (max-width: 1040px) { .outil-scene { max-width: 720px; margin-inline: auto; width: 100% } }
 .ecran {
-  background: #fff; border: 1px solid #E8E8ED; border-radius: 20px; overflow: hidden;
-  box-shadow: 0 60px 110px -60px rgba(29, 29, 31, .5), 0 0 0 12px rgba(255, 255, 255, .7);
+  background: var(--s-carte); border: 1px solid var(--s-filet); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 60px 110px -60px rgba(29, 29, 31, .5), 0 0 0 12px var(--s-anneau);
 }
-.ecran-barre { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #FAFAFB; border-bottom: 1px solid #F0F0F3 }
-.ecran-barre i { width: 10px; height: 10px; border-radius: 50%; background: #E5E5EA }
+.ecran-barre { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: var(--s-gris-2); border-bottom: 1px solid var(--s-filet) }
+.ecran-barre i { width: 10px; height: 10px; border-radius: 50%; background: var(--s-trait) }
 .ecran-barre i:first-child { background: #FF6159 }
 .ecran-barre i:nth-child(2) { background: #FFBD2E }
 .ecran-barre i:nth-child(3) { background: #28C840 }
-.ecran-barre span { margin: 0 auto; padding: 3px 14px; border-radius: 6px; background: #F0F0F3; font-size: 12px; color: #6E6E73 }
+.ecran-barre span { margin: 0 auto; padding: 3px 14px; border-radius: 6px; background: var(--s-trait); font-size: 12px; color: var(--s-doux) }
 .ecran-corps { display: grid; grid-template-columns: 170px 1fr; min-height: 330px }
-.ecran-menu { display: grid; align-content: start; gap: 4px; padding: 18px 12px; background: #FBFBFC; border-right: 1px solid #F0F0F3 }
-.ecran-marque { display: flex; align-items: center; gap: 8px; font-family: var(--titre); font-weight: 600; font-size: 15px; padding: 0 8px 12px; color: #1D1D1F }
+.ecran-menu { display: grid; align-content: start; gap: 4px; padding: 18px 12px; background: var(--s-gris-2); border-right: 1px solid var(--s-filet) }
+.ecran-marque { display: flex; align-items: center; gap: 8px; font-family: var(--titre); font-weight: 600; font-size: 15px; padding: 0 8px 12px; color: var(--s-texte) }
 .ecran-marque .marque-signe { width: 12px; height: 14px }
-.ecran-menu span { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 9px; font-size: 13px; color: #6E6E73 }
-.ecran-menu span.actif { background: #FDECEA; color: var(--rouge-texte); font-weight: 600 }
+.ecran-menu span { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 9px; font-size: 13px; color: var(--s-doux) }
+.ecran-menu span.actif { background: var(--s-rose); color: var(--rouge-texte); font-weight: 600 }
 .ecran-menu svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .ecran-principal { padding: 20px 22px; display: grid; gap: 16px; align-content: start }
-.ecran-titre { font-family: var(--titre); font-weight: 600; font-size: 20px; color: #1D1D1F }
+.ecran-titre { font-family: var(--titre); font-weight: 600; font-size: 20px; color: var(--s-texte) }
 .ecran-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
-.ecran-kpi div { display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: #F7F7F9 }
-.ecran-kpi span { font-size: 12px; color: #6E6E73 }
-.kpi-barre { display: block; height: 8px; border-radius: 6px; background: #EBEBEF; position: relative; overflow: hidden }
+.ecran-kpi div { display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: var(--s-creux) }
+.ecran-kpi span { font-size: 12px; color: var(--s-doux) }
+.kpi-barre { display: block; height: 8px; border-radius: 6px; background: var(--s-trait); position: relative; overflow: hidden }
 .kpi-barre::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--l); border-radius: 6px; background: linear-gradient(90deg, #FF5A4E, #E8281E) }
 .ecran-courbe { width: 100%; height: 80px }
 .ecran-lignes { display: grid; gap: 8px }
-.ecran-lignes i { display: block; height: 9px; border-radius: 6px; background: #EFEFF3 }
+.ecran-lignes i { display: block; height: 9px; border-radius: 6px; background: var(--s-trait) }
 @media (max-width: 560px) { .ecran-corps { grid-template-columns: 1fr } .ecran-menu { display: none } }
 
 .flottant {
-  position: absolute; background: #fff; border: 1px solid #ECECF0; border-radius: 16px;
+  position: absolute; background: var(--s-carte); border: 1px solid var(--s-filet); border-radius: 16px;
   box-shadow: 0 30px 60px -28px rgba(29, 29, 31, .45);
 }
 .flottant svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none }
 .flottant-edition { right: -6px; bottom: 6px; width: min(300px, 62%); padding: 16px 18px; display: grid; gap: 10px; animation: flotte 6s ease-in-out infinite }
 .flottant-etiquette { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--rouge-texte) }
-.flottant-champ { font-size: 14.5px; color: #1D1D1F; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--rouge-bouton); background: #fff; box-shadow: 0 0 0 4px rgba(232, 40, 30, .12) }
+.flottant-champ { font-size: 14.5px; color: var(--s-texte); padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--rouge-bouton); background: var(--s-carte); box-shadow: 0 0 0 4px rgba(232, 40, 30, .12) }
 .curseur { display: inline-block; width: 1.5px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--rouge-bouton); animation: clignote 1s steps(1) infinite }
 @keyframes clignote { 50% { opacity: 0 } }
-.flottant-ok { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 5px 10px; border-radius: 999px; background: #E9F7EE; color: #1F7A45; font-size: 12.5px; font-weight: 600 }
+.flottant-ok { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 5px 10px; border-radius: 999px; background: var(--s-vert-fond); color: var(--s-vert); font-size: 12.5px; font-weight: 600 }
 .flottant-notif { left: -22px; top: 70px; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; animation: flotte 7s ease-in-out -2s infinite }
 .notif-icone { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--rouge-bouton); color: #fff }
-.flottant-notif b { display: block; font-size: 14px; color: #1D1D1F }
-.flottant-notif span:not(.notif-icone) { display: block; font-size: 12.5px; color: #6E6E73 }
+.flottant-notif b { display: block; font-size: 14px; color: var(--s-texte) }
+.flottant-notif span:not(.notif-icone) { display: block; font-size: 12.5px; color: var(--s-doux) }
 @keyframes flotte { 50% { transform: translateY(-8px) } }
 @media (max-width: 1040px) { .flottant-notif { left: 8px; top: 54px } }
 @media (max-width: 560px) {
@@ -905,10 +916,10 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 /* --- La liste des fonctions ----------------------------------------------- */
 .outil-liste { display: grid; gap: 22px }
 .outil-liste li { display: flex; gap: 16px; align-items: flex-start }
-.outil-picto { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 14px; background: #FDECEA; color: var(--rouge-bouton) }
+.outil-picto { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 14px; background: var(--s-rose); color: var(--rouge-icone) }
 .outil-picto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
 .outil-liste h3 { font-size: 19px; letter-spacing: -.015em; margin: 2px 0 4px }
-.outil-liste p { font-size: 15.5px; line-height: 1.5; color: #6E6E73 }
+.outil-liste p { font-size: 15.5px; line-height: 1.5; color: var(--s-doux) }
 @media (prefers-reduced-motion: reduce) { .flottant, .curseur { animation: none } }
 
 /* Le bandeau de confiance est suivi de l'outil : plus d'espace blanc
@@ -957,8 +968,8 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 
 .puce {
   position: absolute; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
-  padding: 10px 16px 10px 10px; border-radius: 999px; background: #fff; border: 1px solid #F0E3E1;
-  font-size: 14px; font-weight: 600; color: #1D1D1F;
+  padding: 10px 16px 10px 10px; border-radius: 999px; background: var(--s-carte); border: 1px solid var(--s-rose-bord);
+  font-size: 14px; font-weight: 600; color: var(--s-texte);
   box-shadow: 0 20px 40px -22px rgba(184, 28, 21, .45);
 }
 .puce svg {
@@ -1003,9 +1014,9 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 
 .en-bref {
   display: grid; gap: 10px; padding: 28px 30px; border-radius: 22px;
-  background: #FFF4F3; border: 1px solid #F6D5D2;
+  background: var(--s-rose-pale); border: 1px solid var(--s-rose-bord);
 }
-.en-bref p:not(.en-bref-titre) { font-size: 19px; line-height: 1.6; color: #1D1D1F }
+.en-bref p:not(.en-bref-titre) { font-size: 19px; line-height: 1.6; color: var(--s-texte) }
 .en-bref-titre { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--rouge-texte, #CF2219) }
 .sommaire { display: grid; gap: 12px; padding: 4px 2px }
 .sommaire ol { display: grid; gap: 8px; padding-left: 22px; list-style: decimal; color: var(--t-tenu) }
@@ -1013,7 +1024,7 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .sommaire a:hover { color: var(--t-action); text-decoration: underline; text-underline-offset: 4px }
 
 .tableau-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 18px; border: 1px solid var(--t-filet) }
-.tableau { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15.5px; background: #fff }
+.tableau { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15.5px; background: var(--s-carte) }
 .tableau th, .tableau td { text-align: left; vertical-align: top; padding: 16px 18px; border-bottom: 1px solid var(--t-filet); line-height: 1.5 }
 .tableau thead th { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-tenu); background: var(--t-carte) }
 .tableau tbody th { font-weight: 600; color: var(--t-texte) }
@@ -1036,14 +1047,14 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
   .tableau-defile { overflow: visible; border: 0; border-radius: 0 }
   .tableau { min-width: 0; background: transparent }
   .tableau thead { display: none }
-  .tableau tr { display: grid; gap: 10px; padding: 20px 22px; margin-bottom: 12px; border-radius: 18px; background: #fff; border: 1px solid var(--t-filet) }
+  .tableau tr { display: grid; gap: 10px; padding: 20px 22px; margin-bottom: 12px; border-radius: 18px; background: var(--s-carte); border: 1px solid var(--t-filet) }
   .tableau th, .tableau td, .tableau tbody tr:last-child th, .tableau tbody tr:last-child td { display: block; padding: 0; border: 0 }
   .tableau tbody th { font-size: 17px }
   .tableau td[data-label]::before { content: attr(data-label); display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-tenu); margin-bottom: 2px }
 }
 /* L'encadre « En bref » peut vivre dans une .prose : ses couleurs gagnent. */
 .prose .en-bref p.en-bref-titre { color: var(--rouge-texte, #CF2219); font-size: 13px; line-height: 1.4 }
-.prose .en-bref p:not(.en-bref-titre) { color: #1D1D1F }
+.prose .en-bref p:not(.en-bref-titre) { color: var(--s-texte) }
 
 /* ====================================================================
    VITESSE (2026-09-14, mesure Lighthouse mobile : LCP 5,2 s).
@@ -1063,7 +1074,7 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 @media (prefers-reduced-motion: reduce) { .hc .reveal, .service-tete .reveal, .page-tete .reveal { animation: none } }
 
 /* Contraste du bas de pied (Lighthouse : 4,4:1 sur le gris clair). */
-.direction-blanc .pied-bas { color: #636366 }
+.direction-blanc .pied-bas { color: var(--s-doux) }
 
 /* Page « par métier » : 50 cartes compactes (2026-09-14). */
 .metiers-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; margin-top: 28px }
@@ -1075,7 +1086,7 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .metier-carte h3 { font-family: var(--titre); font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2 }
 .metier-carte p { color: var(--t-doux); font-size: 14.5px; line-height: 1.45 }
 .metier-carte .lien-fleche { font-size: 14.5px; margin-top: 4px }
-.metier-dedie { background: #fff; border-color: #F2C9C5 }
+.metier-dedie { background: var(--s-carte); border-color: var(--s-rose-bord) }
 @media (max-width: 560px) {
   .metiers-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px }
   .metier-carte { padding: 16px 14px; border-radius: 14px; gap: 6px }
@@ -1090,39 +1101,39 @@ section { padding: clamp(88px, 11vw, 150px) 0 }
 .test-questions { display: grid; gap: 12px; list-style: none; padding: 0 }
 .test-q fieldset { border: 1px solid var(--t-filet); border-radius: 18px; padding: 20px 22px; background: var(--t-carte); display: grid; gap: 14px; margin: 0 }
 .test-q legend { float: left; width: 100%; display: flex; gap: 12px; font-size: 17px; font-weight: 500; line-height: 1.4; color: var(--t-texte); padding: 0 }
-.test-n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #FFF0EE; color: var(--rouge-texte); font-size: 14px; font-weight: 600 }
+.test-n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--s-rose); color: var(--rouge-texte); font-size: 14px; font-weight: 600 }
 .test-choix { clear: both; display: flex; flex-wrap: wrap; gap: 8px; padding-left: 40px }
-.test-choix label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--t-filet); background: #fff; font-size: 15px; cursor: pointer }
-.test-choix label:has(input:checked) { border-color: var(--rouge-bouton); background: #FFF4F3; color: var(--rouge-texte) }
+.test-choix label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--t-filet); background: var(--s-carte); font-size: 15px; cursor: pointer }
+.test-choix label:has(input:checked) { border-color: var(--rouge-bouton); background: var(--s-rose-pale); color: var(--rouge-texte) }
 .test-choix input { accent-color: var(--rouge-bouton) }
 .test-conseil { padding-left: 40px; font-size: 15px; line-height: 1.55; color: var(--t-doux) }
 .test-conseil a { color: var(--t-action); white-space: nowrap }
 .test-actif .test-conseil { display: none }
 .test-actif.test-fini .test-ko .test-conseil { display: block }
-.test-fini .test-ok fieldset { border-color: #CDE8D4 }
-.test-fini .test-ko fieldset { border-color: #F2C9C5; background: #FFF9F8 }
+.test-fini .test-ok fieldset { border-color: var(--s-vert-bord) }
+.test-fini .test-ko fieldset { border-color: var(--s-rose-bord); background: var(--s-rose-pale) }
 .test-manque { color: var(--rouge-texte); font-weight: 500 }
 .test .bt { justify-self: start }
-.test-resultat { display: grid; gap: 12px; padding: 30px; border-radius: 22px; background: #FFF4F3; border: 1px solid #F6D5D2 }
+.test-resultat { display: grid; gap: 12px; padding: 30px; border-radius: 22px; background: var(--s-rose-pale); border: 1px solid var(--s-rose-bord) }
 .test-resultat[hidden] { display: none }
 .test-score { font-family: var(--titre); letter-spacing: -.04em; line-height: 1 }
 .test-score b { font-size: clamp(56px, 8vw, 84px); font-weight: 600; color: var(--rouge-texte) }
 .test-score span { font-size: 26px; color: var(--t-tenu); margin-left: 4px }
-.test-verdict { font-size: 18px; line-height: 1.55; color: #1D1D1F; max-width: 60ch }
+.test-verdict { font-size: 18px; line-height: 1.55; color: var(--s-texte); max-width: 60ch }
 .test-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 }
 @media (max-width: 560px) { .test-choix, .test-conseil { padding-left: 0 } .test-q fieldset { padding: 16px } }
 
 /* --- Composer mon offre, version appli (2026-10-03) ------------------
    Une etape par ecran, des cartes a toucher, un panier qui compte en
    bas. Sans JavaScript (pas de .co-js), tout reste affiche a la suite. */
-.co-tete { padding: clamp(36px, 6vw, 64px) 0 0; background: radial-gradient(1200px 380px at 70% -10%, #FFE7E5, transparent 70%) }
+.co-tete { padding: clamp(36px, 6vw, 64px) 0 0; background: radial-gradient(1200px 380px at 70% -10%, var(--s-lueur), transparent 70%) }
 .co-tete-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; max-width: 920px }
 body:has(.co-panier) { padding-bottom: 72px }
 .co-h1 { font-family: var(--titre); font-weight: 600; font-size: clamp(34px, 5vw, 58px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance }
 .co-h1 span { color: var(--rouge-texte) }
 .co-chapo { font-size: 18px; color: var(--t-doux); max-width: 52ch; margin: 0 }
 .co-badges { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap }
-.co-badges li { padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .06); font-size: 13.5px; color: var(--t-doux); text-align: center; line-height: 1.2 }
+.co-badges li { padding: 12px 16px; border-radius: 18px; background: var(--s-carte); box-shadow: 0 6px 20px rgba(0, 0, 0, .06); font-size: 13.5px; color: var(--t-doux); text-align: center; line-height: 1.2 }
 .co-badges b { display: block; font-family: var(--titre); font-size: 22px; color: var(--t-texte) }
 
 .co-zone { padding: 28px 0 120px }
@@ -1148,16 +1159,16 @@ body:has(.co-panier) { padding-bottom: 72px }
 
 .co-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
 .co-choix { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; background: var(--t-fond); border-radius: 22px; box-shadow: inset 0 0 0 1px var(--t-filet); transition: transform .25s var(--ressort), box-shadow .25s ease }
-.co-choix:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px #d2d2d7, 0 14px 30px -14px rgba(0, 0, 0, .18) }
+.co-choix:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--s-filet-fort), 0 14px 30px -14px rgba(0, 0, 0, .18) }
 .co-choix:has(.co-carte input:checked) { box-shadow: inset 0 0 0 2px var(--rouge-bouton), 0 14px 30px -16px rgba(212, 36, 25, .45) }
 .co-choix:has(.co-carte input:focus-visible) { outline: 3px solid var(--rouge); outline-offset: 3px }
 .co-carte { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico titre coche" "ico prix coche" "txt txt txt"; grid-template-rows: auto auto 1fr; column-gap: 16px; padding: 22px 22px 20px; cursor: pointer }
 .co-carte input { position: absolute; opacity: 0; pointer-events: none }
-.co-ico { grid-area: ico; align-self: start; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #FFECEA; color: var(--rouge-bouton); transition: background .2s ease, color .2s ease }
+.co-ico { grid-area: ico; align-self: start; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--s-rose); color: var(--rouge-icone); transition: background .2s ease, color .2s ease }
 .co-ico svg, .co-inclus svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .co-carte:has(input:checked) .co-ico { background: var(--rouge-bouton); color: #fff }
-.co-coche { grid-area: coche; align-self: start; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #c7c7cc; transition: border-color .2s ease, background-color .2s ease }
-.co-choix:hover .co-coche { border-color: #8e8e93 }
+.co-coche { grid-area: coche; align-self: start; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--s-bord); transition: border-color .2s ease, background-color .2s ease }
+.co-choix:hover .co-coche { border-color: var(--s-bord-survol) }
 .co-carte:has(input[type="checkbox"]) .co-coche { border-radius: 8px }
 .co-carte:has(input:checked) .co-coche { border-color: var(--rouge-bouton); background: var(--rouge-bouton) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='m9.5 16.2-4-4 1.4-1.4 2.6 2.6 6.6-6.6 1.4 1.4z'/%3E%3C/svg%3E") center / 18px no-repeat; animation: co-coche .35s var(--ressort) }
 @keyframes co-coche { 0% { transform: scale(.5) } 70% { transform: scale(1.15) } 100% { transform: scale(1) } }
@@ -1177,13 +1188,13 @@ body:has(.co-panier) { padding-bottom: 72px }
 .co-mince .co-prix small { display: block; margin: 0; font-size: 13px }
 
 /* L'option du site restaurant */
-.co-option { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; padding: 16px 22px; border-radius: 18px; background: #FFECEA; cursor: pointer; animation: co-option .35s var(--ressort) }
+.co-option { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; padding: 16px 22px; border-radius: 18px; background: var(--s-rose); cursor: pointer; animation: co-option .35s var(--ressort) }
 .co-option[hidden] { display: none }
 @keyframes co-option { from { opacity: 0; transform: translateY(-8px) } to { opacity: 1; transform: none } }
 .co-option input { width: 22px; height: 22px; margin: 0; accent-color: var(--rouge-bouton); flex: none }
 .co-option-txt { flex: 1 }
 .co-option b { font-weight: 600 }
-.co-option small { display: block; font-size: 14px; color: #5d5d63; line-height: 1.4 }
+.co-option small { display: block; font-size: 14px; color: var(--s-doux); line-height: 1.4 }
 .co-option-prix { font-weight: 600; color: var(--rouge-texte); white-space: nowrap; text-align: right }
 @media (min-width: 701px) { .co-option { order: 1 } .co-mince { order: 2 } }
 
@@ -1207,7 +1218,7 @@ body:has(.co-panier) { padding-bottom: 72px }
 .co-inclus-tete { margin: 0 0 14px; font-weight: 600; font-size: 17px; color: var(--t-texte) }
 .co-inclus ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px }
 .co-inclus li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.4; color: var(--t-doux) }
-.co-inclus svg { width: 20px; height: 20px; flex: none; stroke-width: 2.4; color: var(--rouge-bouton) }
+.co-inclus svg { width: 20px; height: 20px; flex: none; stroke-width: 2.4; color: var(--rouge-icone) }
 .co-aide { margin: 18px 0 0; font-size: 15px; color: var(--t-doux) }
 .co-aide a { color: var(--rouge-texte); font-weight: 600 }
 .co-alerte { margin: 0; color: var(--rouge-texte); font-weight: 600; font-size: 15px }
@@ -1289,7 +1300,7 @@ body:has(.co-panier) { padding-bottom: 72px }
    le telephone gagne une barre d'onglets comme une appli. */
 
 /* En-tete en deux colonnes */
-.page-tete.tete-app { text-align: left; padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 7vw, 88px); background: radial-gradient(900px 420px at 85% 0%, #FFE9E7, transparent 70%), var(--t-fond) }
+.page-tete.tete-app { text-align: left; padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 7vw, 88px); background: radial-gradient(900px 420px at 85% 0%, var(--s-lueur), transparent 70%), var(--t-fond) }
 .tete-app-grille { display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: clamp(32px, 6vw, 80px); align-items: center; justify-items: stretch !important }
 .tete-app-seule { grid-template-columns: minmax(0, 1fr) }
 .tete-app-texte { display: grid; gap: 18px; justify-items: start }
@@ -1303,10 +1314,10 @@ body:has(.co-panier) { padding-bottom: 72px }
 }
 
 /* Les widgets : des cartes facon appli */
-.w-ticket, .w-chat, .w-profil, .w-notifs, .w-jauge, .w-metiers { padding: 22px; border-radius: 28px; background: #fff; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .28), 0 2px 8px rgba(0, 0, 0, .04); transform: rotate(1.2deg) }
+.w-ticket, .w-chat, .w-profil, .w-notifs, .w-jauge, .w-metiers { padding: 22px; border-radius: 28px; background: var(--s-carte); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .28), 0 2px 8px rgba(0, 0, 0, .04); transform: rotate(1.2deg) }
 .w-etiquette { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--rouge-texte) }
 .w-petit { margin: 6px 0 0; font-size: 13px; color: var(--t-doux) }
-.w-vert { color: #1C7A45 }
+.w-vert { color: var(--s-vert) }
 .w-bouton { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; padding: 12px 16px; border-radius: 99px; background: var(--rouge-bouton); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none }
 .w-bouton svg { width: 18px; height: 18px; fill: currentColor }
 .w-ticket ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
@@ -1332,7 +1343,7 @@ body:has(.co-panier) { padding-bottom: 72px }
 .w-pastilles { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center }
 .w-pastilles li { padding: 6px 11px; border-radius: 99px; background: var(--parchemin); font-size: 13px }
 .w-notifs { display: grid; gap: 10px; background: transparent; box-shadow: none; padding: 0 }
-.w-notif { display: flex; gap: 12px; align-items: center; margin: 0; padding: 14px 16px; border-radius: 20px; background: rgba(255, 255, 255, .92); box-shadow: 0 16px 40px -18px rgba(0, 0, 0, .3); font-size: 14px; animation: w-bulle .5s var(--ressort) both }
+.w-notif { display: flex; gap: 12px; align-items: center; margin: 0; padding: 14px 16px; border-radius: 20px; background: var(--s-verre); box-shadow: 0 16px 40px -18px rgba(0, 0, 0, .3); font-size: 14px; animation: w-bulle .5s var(--ressort) both }
 .w-notif:nth-child(2) { animation-delay: .35s; margin-left: 18px }
 .w-notif:nth-child(3) { animation-delay: .7s; margin-left: 36px }
 .w-notif svg { width: 36px; height: 36px; padding: 8px; flex: none; border-radius: 12px; background: var(--rouge-bouton); fill: #fff }
@@ -1342,7 +1353,7 @@ body:has(.co-panier) { padding-bottom: 72px }
 .w-jauge svg { width: 100%; max-width: 220px }
 .w-jauge path { fill: none; stroke-width: 12; stroke-linecap: round }
 .w-jauge-fond { stroke: var(--parchemin) }
-.w-jauge-plein { stroke: var(--rouge-bouton); stroke-dasharray: 158; stroke-dashoffset: 158; animation: w-jauge 2.4s var(--ressort) .4s infinite alternate }
+.w-jauge-plein { stroke: var(--rouge-icone); stroke-dasharray: 158; stroke-dashoffset: 158; animation: w-jauge 2.4s var(--ressort) .4s infinite alternate }
 @keyframes w-jauge { to { stroke-dashoffset: 30 } }
 .w-jauge-score { margin: -28px 0 6px; font-family: var(--titre); font-size: 44px; font-weight: 600 }
 .w-jauge-score span { font-size: 18px; color: var(--t-doux) }
@@ -1415,7 +1426,7 @@ body:has(.co-panier) { padding-bottom: 72px }
 .onglets { display: none }
 @media (max-width: 760px) {
   body:has(.onglets) { padding-bottom: 76px }
-  .onglets { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 70; padding: 6px; border-radius: 26px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(16px) saturate(160%); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .3), 0 0 0 1px rgba(0, 0, 0, .05) }
+  .onglets { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 70; padding: 6px; border-radius: 26px; background: var(--s-verre); backdrop-filter: blur(16px) saturate(160%); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .3), 0 0 0 1px rgba(0, 0, 0, .05) }
   .onglets a { display: grid; justify-items: center; gap: 2px; padding: 7px 2px; border-radius: 18px; text-decoration: none; color: var(--t-doux); font-size: 11px; font-weight: 600 }
   .onglets svg { width: 22px; height: 22px; fill: currentColor }
   .onglets a[aria-current="page"] { color: var(--rouge-texte) }
@@ -1426,3 +1437,99 @@ body:has(.co-panier) { padding-bottom: 72px }
   .w-bulle, .w-notif, .w-ecrit i, .w-jauge-plein, .com-barre i { animation: none !important; opacity: 1 }
   .w-jauge-plein { stroke-dashoffset: 60 }
 }
+
+
+/* =====================================================================
+   THEME SOMBRE (Nicolas, 2026-12-19)
+   Clair par defaut. Le choix est garde dans le navigateur et pose sur
+   <html data-theme> AVANT l'affichage (script en tete de page), donc
+   jamais de flash blanc.
+   ===================================================================== */
+html[data-theme="sombre"] {
+  color-scheme: dark;
+  --rouge-texte: #FF6B60; --rouge-icone: #FF6B60; --parchemin: #28282D;
+  --s-fond: #0F0F11; --s-carte: #1B1B1F; --s-gris: #161619; --s-gris-2: #141416; --s-creux: #242429; --s-trait: #303036;
+  --s-texte: #F5F5F7; --s-doux: #A6A6AD; --s-doux-fort: #C4C4CA;
+  --s-filet: #2B2B30; --s-filet-fort: #37373D; --s-bord: #5A5A62; --s-bord-survol: #8E8E93;
+  --s-rose: #341715; --s-rose-pale: #231414; --s-rose-bord: #552A26; --s-lueur: #35110E;
+  --s-vert: #6FD398; --s-vert-fond: #12301E; --s-vert-bord: #24553A;
+  --s-verre: rgba(22, 22, 25, .92); --s-point: rgba(255, 255, 255, .07); --s-anneau: rgba(255, 255, 255, .05);
+}
+[data-theme="sombre"] img[src*="logo-repere-encre"] { content: url('/assets/logo-repere-clair.png') }
+[data-theme="sombre"] .anneau-jauge { stroke: #3C1B18 }
+[data-theme="sombre"] .carte-offre, [data-theme="sombre"] .co-ticket { background: #1B1B1F }
+[data-theme="sombre"] .carte-offre { box-shadow: inset 0 0 0 1px #2F2F35 }
+[data-theme="sombre"] .co-panier { border-top: 1px solid #2B2B30 }
+[data-theme="sombre"] .onglets { box-shadow: 0 16px 40px -12px #000, 0 0 0 1px #2F2F35 }
+
+/* Le bouton de l'entete : lune en clair, soleil en sombre */
+.theme-bt { display: grid; place-items: center; width: 40px; height: 40px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--s-texte); cursor: pointer; transition: background-color .2s }
+.theme-bt:hover { background: var(--s-creux) }
+.theme-bt svg, .theme-ligne svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.ic-soleil, [data-theme="sombre"] .ic-lune { display: none }
+[data-theme="sombre"] .ic-soleil { display: block }
+@media (max-width: 520px) { .theme-bt { display: none } }
+
+/* Dans le menu du telephone : un interrupteur */
+.theme-ligne { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--s-texte); font-size: 17px; font-weight: 500; text-align: left; cursor: pointer }
+.theme-ligne i { position: relative; width: 48px; height: 28px; margin-left: auto; border-radius: 99px; background: var(--s-bord); transition: background-color .25s }
+.theme-ligne i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .25s var(--ressort) }
+[data-theme="sombre"] .theme-ligne i { background: var(--rouge-bouton) }
+[data-theme="sombre"] .theme-ligne i::after { transform: translateX(20px) }
+
+/* Le choix a la premiere visite : fenetre sur ordinateur, petit panneau
+   en bas sur telephone (la page reste lisible et utilisable : c'est la
+   condition de Google pour ne pas penaliser une fenetre). */
+.theme-choix { position: fixed; z-index: 200; width: min(540px, calc(100vw - 40px)); margin: auto; padding: 30px; border: 0; border-radius: 28px; background: var(--s-carte); color: var(--s-texte); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .45) }
+.theme-choix[open] { animation: theme-choix .4s var(--ressort) }
+.theme-choix::backdrop { background: rgba(15, 15, 17, .45); backdrop-filter: blur(3px) }
+@keyframes theme-choix { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+.theme-choix h2 { font-size: 27px; padding-right: 44px }
+.theme-choix > p { margin: 8px 0 20px; font-size: 15.5px; color: var(--s-doux) }
+.theme-fermer { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--s-creux); color: var(--s-texte); cursor: pointer }
+.theme-fermer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+.theme-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.theme-carte { display: block; padding: 0; border: 0; border-radius: 20px; overflow: hidden; text-align: left; cursor: pointer; transition: transform .25s var(--ressort), box-shadow .2s }
+.theme-carte:hover { transform: translateY(-3px) }
+.theme-carte svg { width: 100%; height: auto }
+.theme-carte span { display: block; padding: 13px 16px; font-weight: 600; font-size: 16px }
+.theme-carte[data-choix="clair"] { background: #fff; color: #1D1D1F; box-shadow: inset 0 0 0 1px #E1E1E6, 0 0 0 1px #E1E1E6 }
+.theme-carte[data-choix="sombre"] { background: #17171A; color: #F5F5F7; box-shadow: 0 0 0 1px #17171A }
+.theme-carte:hover, .theme-carte:focus-visible { box-shadow: 0 0 0 3px var(--rouge-bouton) !important; outline: none }
+@media (max-width: 760px) {
+  .theme-choix { inset: auto 10px calc(10px + env(safe-area-inset-bottom)); width: auto; margin: 0; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .45), 0 0 0 1px var(--s-filet) }
+  .theme-choix h2 { font-size: 20px }
+  .theme-choix > p { margin: 4px 0 14px; font-size: 14px }
+  .theme-fermer { top: 12px; right: 12px }
+  .theme-cartes { gap: 10px }
+  .theme-carte { border-radius: 16px }
+  .theme-carte span { padding: 10px 12px; font-size: 15px }
+}
+@media (prefers-reduced-motion: reduce) { .theme-choix[open] { animation: none } }
+
+/* =====================================================================
+   LES PAPILLONS (2026-12-19) : assets/papillons.js
+   Le mode de fusion les fait passer derriere les lettres.
+   ===================================================================== */
+.papillon { position: fixed; left: 0; top: 0; z-index: 55; pointer-events: none; mix-blend-mode: multiply; will-change: transform; --pa: #F2453A; --pa2: #B81C15 }
+.papillon-2 { --pa: #FF9A90; --pa2: #E8281E }
+.papillon-3 { --pa: #FFC07A; --pa2: #E8662A }
+[data-theme="sombre"] .papillon { mix-blend-mode: screen; --pa: #D93A2F; --pa2: #FFB4A8 }
+[data-theme="sombre"] .papillon-2 { --pa: #B5483F; --pa2: #FFD9D4 }
+[data-theme="sombre"] .papillon-3 { --pa: #B97A35; --pa2: #FFE0B0 }
+.papillon svg { width: 100%; height: auto; overflow: visible }
+.pa-aile { fill: var(--pa); stroke: var(--pa2); stroke-width: .9 }
+.pa-point { fill: var(--pa2) }
+.pa-corps { fill: none; stroke: #3A0E0B; stroke-width: 1.3; stroke-linecap: round }
+[data-theme="sombre"] .pa-corps { stroke: #FFD9D4 }
+.pa-g { transform-origin: 16px 15px; animation: pa-vol .17s ease-in-out infinite alternate }
+.papillon.fuite .pa-g { animation-duration: .08s }
+.papillon.pose .pa-g { animation-duration: 1.3s }
+@keyframes pa-vol { from { transform: scaleX(1) } to { transform: scaleX(.42) } }
+@media print { .papillon, .theme-choix { display: none } }
+
+/* « Vous etes : » sous les services de l'accueil (n'avait aucun style) */
+.publics { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 36px }
+.publics span { color: var(--t-doux); margin-right: 4px }
+.publics a { padding: 9px 16px; border-radius: 99px; background: var(--s-carte); border: 1px solid var(--s-filet); font-size: 15px; font-weight: 500; transition: border-color .2s, color .2s }
+.publics a:hover { border-color: var(--rouge-bouton); color: var(--rouge-texte) }

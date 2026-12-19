@@ -25,7 +25,8 @@
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <meta name="theme-color" content="#FFFFFF">
 
-<link rel="stylesheet" href="/assets/style.css?v=28">
+<script>try{if(localStorage.getItem('locweb-theme')==='sombre'){document.documentElement.dataset.theme='sombre';document.querySelector('meta[name=theme-color]').content='#0F0F11'}}catch(e){}</script>
+<link rel="stylesheet" href="/assets/style.css?v=29">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://locweb.fr/#agence","name":"LocWeb","description":"Agence web à Béziers (Hérault) : création de sites internet dès 90 € pour artisans, commerçants, indépendants, TPE et PME, avec hébergement, espace client et support.","slogan":"Des sites qui font sonner le téléphone","url":"https://locweb.fr/","telephone":"+33745531434","priceRange":"€","address":{"@type":"PostalAddress","postalCode":"34500","addressLocality":"Béziers","addressRegion":"Hérault","addressCountry":"FR"},"areaServed":[{"@type":"City","name":"Béziers"},{"@type":"City","name":"Agde"},{"@type":"City","name":"Pézenas"},{"@type":"City","name":"Sérignan"},{"@type":"City","name":"Valras-Plage"},{"@type":"City","name":"Vias"},{"@type":"City","name":"Villeneuve-lès-Béziers"},{"@type":"City","name":"Sauvian"},{"@type":"City","name":"Portiragnes"},{"@type":"City","name":"Cers"},{"@type":"City","name":"Boujan-sur-Libron"},{"@type":"City","name":"Lignan-sur-Orb"},{"@type":"City","name":"Maraussan"},{"@type":"City","name":"Colombiers"},{"@type":"City","name":"Nissan-lez-Ensérune"},{"@type":"City","name":"Capestang"},{"@type":"City","name":"Murviel-lès-Béziers"},{"@type":"City","name":"Magalas"},{"@type":"City","name":"Servian"},{"@type":"City","name":"Bédarieux"},{"@type":"City","name":"Narbonne"},{"@type":"AdministrativeArea","name":"Hérault"},{"@type":"AdministrativeArea","name":"Occitanie"},{"@type":"Country","name":"France"}],"knowsAbout":["Création de site internet","Site vitrine","Site e-commerce","Refonte de site internet","Référencement local","SEO","Google Business Profile","Réseaux sociaux"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Tarifs LocWeb (TTC)","itemListElement":[{"@type":"Offer","name":"Site vitrine","description":"Un site clair qui présente votre activité et fait sonner le téléphone.","url":"https://locweb.fr/site-vitrine/","price":"90","priceCurrency":"EUR","priceSpecification":[{"@type":"UnitPriceSpecification","name":"Création","price":"90","priceCurrency":"EUR","valueAddedTaxIncluded":true},{"@type":"UnitPriceSpecification","name":"Abonnement mensuel","price":"49","priceCurrency":"EUR","unitCode":"MON","valueAddedTaxIncluded":true}]},{"@type":"Offer","name":"Site animé","description":"Le même socle, avec une mise en scène travaillée et des animations au défilement.","url":"https://locweb.fr/site-vitrine/","price":"290","priceCurrency":"EUR","priceSpecification":[{"@type":"UnitPriceSpecification","name":"Création","price":"290","priceCurrency":"EUR","valueAddedTaxIncluded":true},{"@type":"UnitPriceSpecification","name":"Abonnement mensuel","price":"49","priceCurrency":"EUR","unitCode":"MON","valueAddedTaxIncluded":true}]},{"@type":"Offer","name":"Site restaurant","description":"Votre carte en ligne, modifiable vous-même. Avec la prise de commande, et le paiement en ligne si vous le souhaitez : 290 € puis 79 €/mois.","url":"https://locweb.fr/site-restaurant/","price":"90","priceCurrency":"EUR","priceSpecification":[{"@type":"UnitPriceSpecification","name":"Création","price":"90","priceCurrency":"EUR","valueAddedTaxIncluded":true},{"@type":"UnitPriceSpecification","name":"Abonnement mensuel","price":"49","priceCurrency":"EUR","unitCode":"MON","valueAddedTaxIncluded":true}]},{"@type":"Offer","name":"Site e-commerce","description":"Votre boutique en ligne, vos produits, vos commandes.","url":"https://locweb.fr/site-ecommerce/","price":"290","priceCurrency":"EUR","priceSpecification":[{"@type":"UnitPriceSpecification","name":"Création","price":"290","priceCurrency":"EUR","valueAddedTaxIncluded":true},{"@type":"UnitPriceSpecification","name":"Abonnement mensuel","price":"79","priceCurrency":"EUR","unitCode":"MON","valueAddedTaxIncluded":true}]},{"@type":"Offer","name":"Fiche Google Business","description":"La fiche mise en place, puis gérée : réponses à vos avis et deux publications par mois.","url":"https://locweb.fr/google-business/","price":"90","priceCurrency":"EUR","priceSpecification":[{"@type":"UnitPriceSpecification","name":"Création","price":"90","priceCurrency":"EUR","valueAddedTaxIncluded":true},{"@type":"UnitPriceSpecification","name":"Abonnement mensuel","price":"49","priceCurrency":"EUR","unitCode":"MON","valueAddedTaxIncluded":true}]},{"@type":"Offer","name":"Pack impression","description":"Cartes de visite, flyers, vitrophanie : la même identité, sur papier.","url":"https://locweb.fr/contact/","price":"149","priceCurrency":"EUR"}]},"contactPoint":{"@type":"ContactPoint","telephone":"+33745531434","contactType":"customer service","areaServed":"FR","availableLanguage":"French"},"sameAs":["https://www.linkedin.com/company/146586006/","https://www.sortlist.fr/agency/locweb","https://www.pagesjaunes.fr/pros/65361065","https://fr.trustpilot.com/review/locweb.fr"],"logo":"https://locweb.fr/assets/favicon.png","image":"https://locweb.fr/assets/og-locweb.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://locweb.fr/#site","name":"LocWeb","url":"https://locweb.fr/","inLanguage":"fr-FR","publisher":{"@id":"https://locweb.fr/#agence"}}</script>
@@ -102,6 +103,7 @@
     </nav>
 
     <div class="entete-actions">
+      <button class="theme-bt" type="button" data-theme-bascule aria-label="Thème sombre" aria-pressed="false" title="Thème clair ou sombre"><svg class="ic-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="ic-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
       <a class="bt bt-plein entete-cta" href="tel:+33745531434" aria-label="Appeler LocWeb au 07 45 53 14 34">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>
         <span>07 45 53 14 34</span>
@@ -135,6 +137,7 @@
       <a href="/guides/">Articles</a>
       <a href="/a-propos/">À propos</a>
       <a href="/contact/">Contact</a>
+      <button class="theme-ligne" type="button" data-theme-bascule aria-label="Thème sombre" aria-pressed="false"><svg class="ic-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="ic-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Thème sombre<i aria-hidden="true"></i></button>
       <a class="bt bt-plein" href="tel:+33745531434">07 45 53 14 34</a>
     </div>
   </nav>
@@ -153,7 +156,7 @@
              lecteurs d'ecran, et c'est elle qui reste si le visiteur a
              demande a reduire les animations.  -->
         <h1 class="hc-titre reveal" data-retard="1">Des sites qui <span class="rotation" data-phrases="font sonner le téléphone|vous ramènent des clients|vous donnent du sérieux|remontent sur Google|travaillent pour vous"><span class="souligne">font sonner le téléphone</span></span>.</h1>
-        <p class="hc-chapo reveal" data-retard="2">Agence web à Béziers : création de sites internet dès 90 € pour les artisans, commerçants, indépendants et TPE. Nous créons votre site, nous le faisons trouver sur Google, et nous restons là.</p>
+        <p class="hc-chapo reveal" data-retard="2">Agence web à Béziers : création de sites internet dès 90 € pour les artisans, commerçants, indépendants et TPE. Nous créons votre site, nous le faisons trouver sur Google, et nous restons là.</p>
         <div class="hc-actions reveal" data-retard="3">
           <a class="bt bt-plein" href="/contact/">Parlons de votre projet</a>
           <a class="bt bt-nu" href="/tarifs/">Voir les tarifs</a>
@@ -494,7 +497,7 @@
         <nav class="guides-liste" aria-label="Guides">
           <a href="/guides/prix-site-internet-beziers/">Combien coûte un site internet à Béziers en 2026 ? <span aria-hidden="true">›</span></a><a href="/guides/apparaitre-sur-google-beziers/">Comment apparaître sur Google quand on est une entreprise à Béziers ? <span aria-hidden="true">›</span></a><a href="/guides/fiche-google-business-entreprise/">La fiche Google Business : à quoi elle sert et comment bien la remplir <span aria-hidden="true">›</span></a><a href="/guides/obtenir-avis-google-clients/">Comment obtenir des avis Google (et répondre aux mauvais) ? <span aria-hidden="true">›</span></a>
           <a class="lien-fleche" href="/guides/">Tous les articles <span aria-hidden="true">→</span></a>
-          <a class="bt bt-plein" href="/test-visibilite-google/" style="justify-self:start;margin-top:14px">Tester ma visibilité Google (gratuit)</a>
+          <a class="bt bt-plein" href="/test-visibilite-google/" style="justify-self:start;margin-top:14px;color:#fff">Tester ma visibilité Google (gratuit)</a>
         </nav>
       </div>
       <div class="faq">
@@ -602,8 +605,9 @@
     ga4Id: ''
   };
 </script>
-<script src="/assets/site.js?v=4" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 <script src="/assets/mesure.js?v=2" defer></script>
+<script src="/assets/papillons.js?v=1" defer></script>
 <script src="/assets/rotation.js?v=1" defer></script>
 </body>
 </html>
