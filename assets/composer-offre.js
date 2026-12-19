@@ -3,14 +3,11 @@
 
    Une etape par ecran, barre de progression, avance automatique quand
    on touche une carte (sauf si la carte ouvre une option), total anime
-   dans le « panier » du bas, economie affichee quand le client choisit
-   de faire lui-meme, ecran de fin. Sans JavaScript, toutes les etapes
-   restent visibles et le formulaire marche quand meme.
+   dans le « panier » du bas, ecran de fin. Sans JavaScript, toutes les
+   etapes restent visibles et le formulaire marche quand meme.
 
    Les prix sont dans les attributs data-une / data-mois : ce script
-   additionne, il ne connait aucun tarif. Deux regles seulement :
-     - boutique ou commande en ligne : abonnement a 79 €/mois ;
-     - la formule sans abonnement n'existe que pour le site vitrine.
+   additionne, il ne connait aucun tarif.
 
    L'envoi ecrit dans la table `leads` (besoin « Composer mon offre »).
    ===================================================================== */
@@ -32,50 +29,30 @@
   /* ---------- le calcul ---------- */
   function calculer() {
     var site = valeur('site');
-    var avecSite = site && site !== 'aucun' && site !== 'mesure';
-    var lignes = [], une = 0, mois = 0, eco = 0;
+    var lignes = [], noms = [], une = 0, mois = 0;
+    var prixDe = function (c) {
+      return [+c.dataset.une ? euros(+c.dataset.une) : '', +c.dataset.mois ? euros(+c.dataset.mois) + '/mois' : ''].filter(Boolean).join(' puis ');
+    };
+    var ajouter = function (c, libelle) {
+      une += +c.dataset.une; mois += +c.dataset.mois;
+      lignes.push([libelle || c.dataset.libelle, prixDe(c)]);
+      noms.push(c.dataset.libelle);
+    };
 
     var cSite = $('input[name="site"]:checked');
-    if (site === 'mesure') lignes.push(['Projet sur mesure', 'sur devis']);
-    else if (avecSite) { une += +cSite.dataset.une; lignes.push([cSite.dataset.libelle, euros(+cSite.dataset.une)]); }
+    if (site === 'mesure') { lignes.push(['Projet sur mesure', 'sur devis']); noms.push('Projet sur mesure'); }
+    else if (cSite && +cSite.dataset.une) ajouter(cSite);
 
     var commande = $('input[name="commande"]');
     commande.closest('.co-option').hidden = site !== 'restaurant';
-    var avecCommande = site === 'restaurant' && commande.checked;
-    if (avecCommande) { une += 200; lignes.push(['Prise de commande en ligne', euros(200)]); }
-
-    var vitrine = site === 'vitrine';
-    var sans = $('input[name="suivi"][value="sans"]');
-    sans.disabled = !vitrine;
-    $('[data-sans-indispo]').hidden = vitrine;
-    if (!vitrine && sans.checked) $('input[name="suivi"][value="abonnement"]').checked = true;
-    var grandAbo = site === 'boutique' || avecCommande;
-    $('[data-mois-boutique]').hidden = !grandAbo;
-
-    if (avecSite) {
-      if (valeur('suivi') === 'sans') {
-        une += 200;
-        lignes[0] = ['Site vitrine sans abonnement', euros(290)];
-        lignes.push(['Modifications ensuite', '30 € l’intervention']);
-      } else {
-        var abo = grandAbo ? 79 : 49;
-        mois += abo;
-        lignes.push(['Abonnement du site', euros(abo) + '/mois']);
-      }
-    }
+    if (site === 'restaurant' && commande.checked) ajouter(commande);
 
     var cFiche = $('input[name="fiche"]:checked');
-    if (cFiche) {
-      if (cFiche.value === 'moi') eco += 90;
-      if (+cFiche.dataset.une || +cFiche.dataset.mois) {
-        une += +cFiche.dataset.une; mois += +cFiche.dataset.mois;
-        lignes.push([cFiche.value === 'gestion' ? 'Fiche Google : création + gestion' : 'Fiche Google : création',
-          [euros(+cFiche.dataset.une), +cFiche.dataset.mois ? euros(+cFiche.dataset.mois) + '/mois' : ''].filter(Boolean).join(' + ')]);
-      }
-    }
+    if (cFiche && +cFiche.dataset.une) ajouter(cFiche, cFiche.value === 'gestion' ? 'Fiche Google : création et gestion' : 'Fiche Google : création');
+    if (cFiche && +cFiche.dataset.une) noms[noms.length - 1] = 'Fiche Google';
 
     var imp = $('input[name="impression"]');
-    if (imp.checked) { une += 149; lignes.push(['Pack impression', euros(149)]); }
+    if (imp.checked) ajouter(imp);
 
     // Le ticket de la derniere etape
     var ul = document.getElementById('co-lignes');
@@ -90,48 +67,42 @@
       var b = document.createElement('b'); b.textContent = l[1];
       li.appendChild(a); li.appendChild(b); ul.appendChild(li);
     });
-    document.getElementById('co-une').textContent = site === 'mesure' && une === 0 ? 'sur devis' : euros(une);
-    document.getElementById('co-mois').textContent = mois ? euros(mois) : 'aucun';
+    // Un projet sur mesure n'a pas de prix : on le dit a cote du reste.
+    var devis = site === 'mesure';
+    var texteUne = devis ? (une ? euros(une) + ' + devis' : 'Sur devis') : null;
+    document.getElementById('co-une').textContent = texteUne || euros(une);
+    document.getElementById('co-mois').textContent = euros(mois);
 
     // Le panier du bas, avec les chiffres qui defilent
-    animer(document.getElementById('co-mini-une'), une, site === 'mesure' && une === 0 ? 'sur devis' : null, '');
-    animer(document.getElementById('co-mini-mois'), mois, mois ? null : 'aucun', '/mois');
-    var e = document.getElementById('co-mini-eco');
-    e.hidden = !eco;
-    e.textContent = eco ? 'Vous économisez ' + euros(eco) : '';
-
-    // L'etape « apres la mise en ligne » n'existe que s'il y a un site
-    etapes.forEach(function (et) { if (et.hasAttribute('data-si-site')) et.dataset.saut = avecSite ? '' : '1'; });
+    animer(document.getElementById('co-mini-une'), une, texteUne);
+    animer(document.getElementById('co-mini-mois'), mois, null);
+    document.getElementById('co-mini-quoi').textContent = noms.length ? noms.join(' · ') : 'Votre total s’affiche ici';
 
     return { lignes: lignes, une: une, mois: mois };
   }
 
   var valeurs = new WeakMap();
-  function animer(el, cible, texteFixe, suffixe) {
+  function animer(el, cible, texteFixe) {
     if (texteFixe) { el.textContent = texteFixe; valeurs.set(el, 0); return; }
     var depart = valeurs.has(el) ? valeurs.get(el) : 0;
     valeurs.set(el, cible);
-    if (calme || depart === cible) { el.textContent = euros(cible) + suffixe; return; }
+    if (calme || depart === cible) { el.textContent = euros(cible); return; }
     el.classList.remove('co-pop'); void el.offsetWidth; el.classList.add('co-pop');
     var t0 = performance.now(), duree = 450;
     (function pas(t) {
       var k = Math.min(1, (t - t0) / duree), q = 1 - Math.pow(1 - k, 3);
-      el.textContent = euros(depart + (cible - depart) * q) + suffixe;
+      el.textContent = euros(depart + (cible - depart) * q);
       if (k < 1) requestAnimationFrame(pas);
     })(t0);
   }
 
   /* ---------- les etapes ---------- */
-  function visibles() { return etapes.filter(function (e) { return e.dataset.saut !== '1'; }); }
   function active() { return etapes.filter(function (e) { return e.classList.contains('co-active'); })[0]; }
 
   function montrer(i, versLaGauche) {
-    var liste = visibles();
+    var liste = etapes;
     var n = Math.max(0, Math.min(i, liste.length - 1));
     etapes.forEach(function (e) { e.classList.remove('co-active', 'co-depuis-gauche'); });
-    // Les numeros suivent les etapes reellement presentees : sans site,
-    // l'etape « apres la mise en ligne » disparait et tout se decale.
-    liste.forEach(function (x, k) { x.querySelector('.co-num').textContent = k + 1; });
     var e = liste[n];
     e.classList.add('co-active');
     if (versLaGauche) e.classList.add('co-depuis-gauche');
@@ -145,8 +116,16 @@
     titre.setAttribute('tabindex', '-1');
     titre.focus({ preventScroll: true });
   }
-  function suivante() { calculer(); var l = visibles(); montrer(l.indexOf(active()) + 1); }
-  function precedente() { var l = visibles(); montrer(l.indexOf(active()) - 1, true); }
+  function suivante() {
+    var e = active(), radio = e.querySelector('input[type="radio"]');
+    // Rien n'est coche d'avance : on demande un choix avant d'avancer.
+    if (radio && !valeur(radio.name)) {
+      e.querySelector('.co-alerte').textContent = 'Touchez une des propositions pour continuer.';
+      return;
+    }
+    montrer(etapes.indexOf(e) + 1);
+  }
+  function precedente() { montrer(etapes.indexOf(active()) - 1, true); }
 
   form.addEventListener('click', function (e) {
     if (e.target.closest('[data-suivant]')) { e.preventDefault(); suivante(); }
@@ -160,6 +139,8 @@
   form.addEventListener('change', function (e) {
     calculer();
     var t = e.target;
+    var alerte = active().querySelector('.co-alerte');
+    if (alerte) alerte.textContent = '';
     if (t.type !== 'radio' || t.hasAttribute('data-reste')) return;
     clearTimeout(minuteur);
     minuteur = setTimeout(suivante, calme ? 0 : 420);
@@ -177,12 +158,23 @@
     }
   });
 
+  /* Le detail s'ouvre pour toute la rangee : on compare, et aucune
+     carte ne reste vide a cote d'une voisine depliee. */
+  form.querySelectorAll('.co-pourquoi').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      var haut = d.parentNode.offsetTop;
+      d.closest('.co-grille').querySelectorAll('.co-pourquoi').forEach(function (v) {
+        if (v !== d && v.parentNode.offsetTop === haut) v.open = d.open;
+      });
+    });
+  });
+
   calculer();
   /* #fiche, #site... dans l'adresse ouvre directement cette etape :
      utile pour envoyer un lien qui va droit au sujet (ex. #fiche a un
      client qui n'a besoin que de sa fiche Google). */
   var cible = location.hash.slice(1);
-  var depart = visibles().map(function (e) { return e.dataset.etape; }).indexOf(cible);
+  var depart = etapes.map(function (e) { return e.dataset.etape; }).indexOf(cible);
   montrer(depart > 0 ? depart : 0);
 
   /* ---------- l'envoi ---------- */
@@ -211,7 +203,7 @@
       '',
       r.lignes.map(function (l) { return '• ' + l[0] + ' — ' + l[1]; }).join('\n'),
       '',
-      'Une fois : ' + euros(r.une) + ' · Par mois : ' + (r.mois ? euros(r.mois) : 'aucun'),
+      'Une fois : ' + euros(r.une) + ' · Par mois : ' + euros(r.mois),
       d.get('message') ? '\nMessage : ' + d.get('message') : '',
     ].filter(function (x) { return x !== ''; }).join('\n');
 
