@@ -1533,3 +1533,37 @@ html[data-theme="sombre"] {
 .publics span { color: var(--t-doux); margin-right: 4px }
 .publics a { padding: 9px 16px; border-radius: 99px; background: var(--s-carte); border: 1px solid var(--s-filet); font-size: 15px; font-weight: 500; transition: border-color .2s, color .2s }
 .publics a:hover { border-color: var(--rouge-bouton); color: var(--rouge-texte) }
+
+/* =====================================================================
+   REALISATIONS (2026-12-19) : un ordinateur, un telephone devant, sur un
+   aplat tire des couleurs du client.
+   ===================================================================== */
+.rea-liste { display: grid; gap: clamp(64px, 8vw, 112px) }
+.rea { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center }
+.rea:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) }
+.rea:nth-child(even) .rea-ecrans { order: 2 }
+[data-theme="sombre"] .rea-ecrans[data-fond="sombre"] { box-shadow: inset 0 0 0 1px #2F2F35 }
+.rea-ecrans { position: relative; display: block; padding: 9% 15% 9% 7%; border-radius: 32px; background: var(--rea); overflow: hidden }
+.rea:nth-child(even) .rea-ecrans { padding: 9% 7% 9% 15% }
+.rea-ordi { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .5); transition: transform .6s var(--ressort) }
+.rea-tel { position: absolute; right: 5%; bottom: 7%; width: 19%; height: auto; border-radius: clamp(10px, 1.4vw, 20px); border: clamp(3px, .4vw, 5px) solid #1A1A1C; box-shadow: 0 24px 44px -14px rgba(0, 0, 0, .55); transition: transform .6s var(--ressort) }
+.rea:nth-child(even) .rea-tel { right: auto; left: 5% }
+.rea:hover .rea-ordi, .rea-carte:hover .rea-ordi { transform: scale(1.015) }
+.rea:hover .rea-tel, .rea-carte:hover .rea-tel { transform: translateY(-8px) }
+.rea-texte { display: grid; gap: 16px }
+.rea-texte > p:not(.rea-metier) { font-size: 17px; line-height: 1.6; color: var(--t-doux); text-wrap: pretty }
+.rea-metier { font-size: 14.5px; font-weight: 600; color: var(--rouge-texte) }
+.rea-note { display: grid; gap: 12px; justify-items: start; margin-top: clamp(64px, 8vw, 112px); padding: clamp(24px, 3vw, 36px); border-radius: 26px; background: var(--s-gris) }
+.rea-note p { max-width: 64ch; font-size: 17px; line-height: 1.6 }
+.rea-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; margin: clamp(32px, 4vw, 52px) 0 36px }
+.rea-carte { display: grid; gap: 8px; align-content: start }
+.rea-carte .rea-ecrans { margin-bottom: 10px; border-radius: 24px }
+.rea-carte b { font-family: var(--titre); font-weight: 600; font-size: 22px; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
+.rea-carte:hover b { color: var(--rouge-texte) }
+.rea-accueil .centre .bt { display: inline-flex }
+@media (max-width: 900px) {
+  .rea, .rea:nth-child(even) { grid-template-columns: 1fr }
+  .rea:nth-child(even) .rea-ecrans { order: 0 }
+  .rea-trois { grid-template-columns: 1fr; gap: 40px }
+  .rea-ecrans { border-radius: 24px }
+}
