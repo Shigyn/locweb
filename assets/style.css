@@ -1477,36 +1477,6 @@ html[data-theme="sombre"] {
 [data-theme="sombre"] .theme-ligne i { background: var(--rouge-bouton) }
 [data-theme="sombre"] .theme-ligne i::after { transform: translateX(20px) }
 
-/* Le choix a la premiere visite : fenetre sur ordinateur, petit panneau
-   en bas sur telephone (la page reste lisible et utilisable : c'est la
-   condition de Google pour ne pas penaliser une fenetre). */
-.theme-choix { position: fixed; z-index: 200; width: min(540px, calc(100vw - 40px)); margin: auto; padding: 30px; border: 0; border-radius: 28px; background: var(--s-carte); color: var(--s-texte); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .45) }
-.theme-choix[open] { animation: theme-choix .4s var(--ressort) }
-.theme-choix::backdrop { background: rgba(15, 15, 17, .45); backdrop-filter: blur(3px) }
-@keyframes theme-choix { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
-.theme-choix h2 { font-size: 27px; padding-right: 44px }
-.theme-choix > p { margin: 8px 0 20px; font-size: 15.5px; color: var(--s-doux) }
-.theme-fermer { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--s-creux); color: var(--s-texte); cursor: pointer }
-.theme-fermer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
-.theme-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
-.theme-carte { display: block; padding: 0; border: 0; border-radius: 20px; overflow: hidden; text-align: left; cursor: pointer; transition: transform .25s var(--ressort), box-shadow .2s }
-.theme-carte:hover { transform: translateY(-3px) }
-.theme-carte svg { width: 100%; height: auto }
-.theme-carte span { display: block; padding: 13px 16px; font-weight: 600; font-size: 16px }
-.theme-carte[data-choix="clair"] { background: #fff; color: #1D1D1F; box-shadow: inset 0 0 0 1px #E1E1E6, 0 0 0 1px #E1E1E6 }
-.theme-carte[data-choix="sombre"] { background: #17171A; color: #F5F5F7; box-shadow: 0 0 0 1px #17171A }
-.theme-carte:hover, .theme-carte:focus-visible { box-shadow: 0 0 0 3px var(--rouge-bouton) !important; outline: none }
-@media (max-width: 760px) {
-  .theme-choix { inset: auto 10px calc(10px + env(safe-area-inset-bottom)); width: auto; margin: 0; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .45), 0 0 0 1px var(--s-filet) }
-  .theme-choix h2 { font-size: 20px }
-  .theme-choix > p { margin: 4px 0 14px; font-size: 14px }
-  .theme-fermer { top: 12px; right: 12px }
-  .theme-cartes { gap: 10px }
-  .theme-carte { border-radius: 16px }
-  .theme-carte span { padding: 10px 12px; font-size: 15px }
-}
-@media (prefers-reduced-motion: reduce) { .theme-choix[open] { animation: none } }
-
 /* =====================================================================
    LES PAPILLONS (2026-12-19) : assets/papillons.js
    Le mode de fusion les fait passer derriere les lettres.
@@ -1567,3 +1537,33 @@ html[data-theme="sombre"] {
   .rea-trois { grid-template-columns: 1fr; gap: 40px }
   .rea-ecrans { border-radius: 24px }
 }
+
+/* =====================================================================
+   LE HAUT DE L'ACCUEIL (2026-12-28) : un vrai site de client, sur
+   ordinateur et sur telephone (assets/vitrine.js).
+   ===================================================================== */
+.hc .hc-titre { font-size: clamp(36px, 4.05vw, 60px); line-height: 1.05; letter-spacing: -.035em; max-width: none; min-height: 0; text-wrap: balance }
+.hc-metier { display: block }
+.vit { position: relative; display: block; width: 100%; padding: 0 9% 13% 0 }
+.vit-ordi { display: block; overflow: hidden; border-radius: 12px; border: 7px solid #1A1A1C; background: #1A1A1C; box-shadow: 0 40px 70px -34px rgba(0, 0, 0, .55) }
+.vit-ordi img { width: 100%; height: auto; border-radius: 6px }
+.vit-tel { position: absolute; right: 0; bottom: 0; width: 31%; aspect-ratio: 9 / 18.6; overflow: hidden; border-radius: clamp(16px, 2vw, 26px); border: 6px solid #1A1A1C; background: #1A1A1C; box-shadow: 0 30px 50px -18px rgba(0, 0, 0, .6) }
+.vit-tel img { width: 100%; height: auto; will-change: transform }
+[data-theme="sombre"] .vit-ordi, [data-theme="sombre"] .vit-tel { border-color: #3A3A40 }
+.vit-legende { margin-top: 20px; justify-self: start; font-size: 15px; color: var(--s-doux) }
+.vit-legende b { color: var(--s-texte); font-weight: 600 }
+.vit-legende a { color: var(--rouge-texte); text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 960px) { .hc-visuel { max-width: 620px } }
+
+/* Les sites de clients, dans les pages de service */
+.ex-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; margin-top: clamp(28px, 3.5vw, 44px) }
+.ex-grille[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.ex-grille[data-n="1"] { grid-template-columns: minmax(0, 720px) }
+.ex-carte { display: grid; gap: 6px; align-content: start; color: inherit; text-decoration: none }
+.ex-carte img { width: 100%; height: auto; margin-bottom: 10px; border-radius: 10px; border: 1px solid var(--t-filet) }
+.ex-carte b { font-family: var(--titre); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.02em }
+.ex-resume { font-size: 16px; line-height: 1.5; color: var(--t-doux) }
+.ex-lien { margin-top: 4px; font-size: 15.5px; font-weight: 500; color: var(--rouge-texte); text-decoration: underline; text-underline-offset: 3px }
+.ex-carte:hover b { color: var(--rouge-texte) }
+.ex-suite { margin-top: 32px }
+@media (max-width: 900px) { .ex-grille, .ex-grille[data-n="2"] { grid-template-columns: 1fr; gap: 38px } }
