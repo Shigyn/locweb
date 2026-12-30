@@ -177,7 +177,7 @@
   </url>
   <url>
     <loc>https://locweb.fr/guides/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -237,12 +237,17 @@
   </url>
   <url>
     <loc>https://locweb.fr/guides/combien-de-temps-apparaitre-sur-google/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://locweb.fr/guides/mentions-legales-site-artisan/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://locweb.fr/guides/apparaitre-dans-chatgpt-entreprise-locale/</loc>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -307,7 +312,7 @@
   </url>
   <url>
     <loc>https://locweb.fr/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>1.0</priority>
   </url>
 </urlset>
