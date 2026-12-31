@@ -1567,3 +1567,31 @@ html[data-theme="sombre"] {
 .ex-carte:hover b { color: var(--rouge-texte) }
 .ex-suite { margin-top: 32px }
 @media (max-width: 900px) { .ex-grille, .ex-grille[data-n="2"] { grid-template-columns: 1fr; gap: 38px } }
+
+/* --- Les 3 formules, en grandes cartes (2026-12-31) ------------------------- */
+.formules-zone { padding: clamp(20px, 3vw, 40px) 0 clamp(40px, 6vw, 72px); scroll-margin-top: 70px }
+.formules-zone .tete { margin-bottom: clamp(24px, 3vw, 36px) }
+.formules-zone .tete .chapo { max-width: none }
+.formules-zone + .enveloppe .confiance { margin-top: 0 }
+.formules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch }
+.formule { display: flex; flex-direction: column; padding: clamp(26px, 2.6vw, 38px); background: var(--t-carte); border: 1px solid var(--t-carte-bord); border-radius: 26px }
+.formule-pro { border: 2px solid var(--rouge-bouton) }
+.formule-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 64px; align-content: start }
+.formule-tete h3 { font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.02em; line-height: 1.1 }
+.formule-note { font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 8px; background: var(--rouge-bouton); color: #fff }
+.formule-accroche { flex-basis: 100%; color: var(--t-doux); font-size: 16.5px }
+.formule-prix { display: flex; align-items: baseline; gap: 10px; margin-top: 20px }
+.formule-prix b { font-family: var(--titre); font-weight: 600; font-size: clamp(54px, 5vw, 72px); letter-spacing: -.05em; line-height: 1; color: var(--rouge-texte) }
+.formule-prix span { font-size: 17px; color: var(--t-doux) }
+.formule-creation { margin-top: 10px; font-size: 15.5px; color: var(--t-doux) }
+.formule .bt { margin-top: 22px; justify-content: center; text-align: center }
+.formule-plus { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--t-filet); font-weight: 600; font-size: 16px }
+.formule-liste { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 11px; font-size: 16px; line-height: 1.4 }
+.formule-liste li { position: relative; padding-left: 28px }
+.formule-liste li::before { content: ''; position: absolute; left: 2px; top: .3em; width: 13px; height: 7px; border: solid var(--rouge-texte); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg) }
+.formule-apart { margin-top: auto; padding-top: 20px; font-size: 14.5px; line-height: 1.45; color: var(--t-doux) }
+.offres-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+@media (max-width: 1000px) {
+  .formules, .offres-3 { grid-template-columns: 1fr; max-width: 600px; margin-inline: auto }
+  .formule-tete { min-height: 0 }
+}

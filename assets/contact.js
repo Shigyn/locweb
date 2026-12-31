@@ -19,6 +19,10 @@
   var config = window.LOCWEB_CONFIG || {};
   if (!form) return;
 
+  // Arrive depuis une carte de formule (/contact/?formule=pro) : deja choisie.
+  var voulue = { classique: 1, demarrage: 2, pro: 3 }[new URLSearchParams(location.search).get('formule')];
+  if (voulue && form.besoin) form.besoin.selectedIndex = voulue;
+
   function dire(texte, type) {
     etat.textContent = texte;
     etat.setAttribute('data-etat', type || '');
