@@ -143,6 +143,7 @@
     repere.innerHTML = '<svg viewBox="0 0 26 34"><path fill="currentColor" d="M13 0A13 13 0 0 0 0 13C0 21.6 8.6 28.6 13 34 17.4 28.6 26 21.6 26 13A13 13 0 0 0 13 0z"/><circle class="fil-oeil" cx="13" cy="13" r="5.2"/></svg>';
     hote.appendChild(svg); hote.appendChild(repere);
     refaire();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refaire);
     window.addEventListener('scroll', reveiller, { passive: true });
     // Une question ouverte, une image chargee : la page change, le trajet aussi.
     var attente, taille = '';

@@ -1640,3 +1640,20 @@ html[data-theme="sombre"] {
   .formules, .offres-3 { grid-template-columns: 1fr; max-width: 600px; margin-inline: auto }
   .formule-tete { min-height: 0 }
 }
+
+/* ====================================================================
+   UNE PHOTO PAR PAGE (2026-12-31), voir src/photos.mjs
+   ==================================================================== */
+.bandeau-page { padding: clamp(18px, 2.4vw, 36px) 0 }
+.bandeau-texte .bandeau-titre { max-width: 15ch; font-family: var(--titre); font-size: clamp(26px, 2.5vw, 37px); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; color: #fff; text-wrap: balance }
+.bandeau-page .bandeau-in img { object-position: 50% 40% }
+.guide-photo { width: 100%; max-width: 1100px; margin: clamp(20px, 3vw, 40px) auto 0; border-radius: 28px; overflow: hidden; background: #e9e9ec }
+.guide-photo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 40% }
+.guide-carte { overflow: hidden }
+.guide-vignette { display: block; width: calc(100% + 60px); max-width: none; height: auto; margin: -32px -30px 6px; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40% }
+@media (max-width: 760px) {
+  .bandeau-page .bandeau-in { min-height: 500px }
+  .bandeau-texte .bandeau-titre { max-width: none }
+  .guide-photo { border-radius: 20px }
+  .guide-photo img { aspect-ratio: 3 / 2 }
+}

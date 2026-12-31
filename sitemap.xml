@@ -1,158 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://locweb.fr/creation-site-internet-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/rendez-vous-projet-site.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-artisan-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/artisan-menuisier-atelier.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-independant-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/independante-atelier-couture.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-tpe-pme-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/equipe-petite-entreprise.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-commercant-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/commercant-client-boutique.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-pas-cher-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/petit-commerce-fleurs.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-vitrine/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/gerant-comptoir-tablette.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-ecommerce/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/preparation-colis-boutique.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/refonte-site-internet/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/croquis-refonte-site.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-restaurant/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/cuisinier-dressage-assiette.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-par-metier/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/discussion-atelier-metier.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-plombier-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/plombier-siphon-evier.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-electricien-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/electricien-installation.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-coiffeur-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/coiffeuse-salon-cliente.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-paysagiste-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/paysagiste-brouette-jardin.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-hypnotherapeute/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/seance-cabinet-therapeute.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-sophrologue/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/femme-respiration-nature.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-coach/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/entretien-coaching.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-voyant-tarologue/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/tirage-de-cartes-tarot.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-magnetiseur-energeticien/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/seance-soin-energetique.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-serrurier-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/serrurier-pose-serrure.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-chauffagiste-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/chauffagiste-chauffe-eau.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-garagiste-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/garagiste-moteur-voiture.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-naturopathe/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/tisane-pause-nature.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-photographe/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/photographe-en-exterieur.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/site-internet-auto-ecole-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/moniteur-lecon-conduite.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/test-visibilite-google/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/recherche-telephone-cafe.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/google-business/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/accueil-client-commerce.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/referencement-local/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/recherche-telephone-rue.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/gestion-reseaux-sociaux/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/tournage-video-telephone.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/realisations/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -164,16 +194,19 @@
     <loc>https://locweb.fr/tarifs/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/lecture-devis-a-deux.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/a-propos/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/beziers-pont-vieux-cathedrale.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/contact/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/appel-telephone-bureau.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/</loc>
@@ -184,121 +217,145 @@
     <loc>https://locweb.fr/guides/prix-site-internet-beziers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/calcul-budget-site-internet.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/apparaitre-sur-google-beziers/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/recherche-google-ordinateur.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/fiche-google-business-entreprise/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/chercher-adresse-plan-ville.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/site-internet-ou-reseaux-sociaux/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/video-reseaux-sociaux-telephone.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/quand-refaire-son-site-internet/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/relire-son-site-a-deux.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/choisir-agence-web-beziers/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/rencontre-agence-web.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/prix-site-internet-par-metier/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/artisan-coupe-bois.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/restaurant-commande-en-ligne-sans-commission/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/commande-tablette-restaurant.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/wix-ou-agence-web/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/creer-son-site-soi-meme.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/auto-entrepreneur-site-internet/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/auto-entrepreneuse-carnet.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/prix-gestion-fiche-google-business/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/calcul-prix-fiche-google.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/combien-de-temps-apparaitre-sur-google/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/attendre-devant-ordinateur.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/mentions-legales-site-artisan/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/signature-document-entreprise.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/site-introuvable-sur-google-causes/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/homme-desempare-ordinateur.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/apparaitre-dans-chatgpt-entreprise-locale/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/question-assistant-telephone.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/site-restaurant-informations-indispensables/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/serveur-prise-commande.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/photos-professionnelles-avec-telephone/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/photo-plat-telephone.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/fiche-google-suspendue-que-faire/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/homme-soucieux-ordinateur.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/google-ads-ou-referencement-naturel/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/statistiques-ordinateur-portable.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/nom-de-domaine-a-qui-appartient-il/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/lecture-contrat-rendez-vous.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/page-accueil-site-artisan/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/artisan-compteur-electrique.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/vendre-ses-creations-en-ligne/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/mains-potier-tour.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/fiche-google-artisan-sans-local/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/artisans-couvreurs-toit.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/obtenir-avis-google-clients/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/cliente-laisse-un-avis.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/conditions/</loc>
@@ -307,12 +364,12 @@
   </url>
   <url>
     <loc>https://locweb.fr/confidentialite/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://locweb.fr/mentions-legales/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.2</priority>
   </url>
   <url>
