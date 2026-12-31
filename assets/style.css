@@ -1477,26 +1477,61 @@ html[data-theme="sombre"] {
 [data-theme="sombre"] .theme-ligne i { background: var(--rouge-bouton) }
 [data-theme="sombre"] .theme-ligne i::after { transform: translateX(20px) }
 
+/* La question du theme, a la premiere visite */
+.theme-choix { position: fixed; inset: auto 24px 24px auto; z-index: 200; width: 392px; margin: 0; padding: 22px; border: 0; border-radius: 26px; background: var(--s-carte); color: var(--s-texte); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45), 0 0 0 1px var(--s-filet) }
+.theme-choix[open] { animation: theme-choix .4s var(--ressort) }
+@keyframes theme-choix { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+.theme-choix h2 { font-size: 22px; padding-right: 44px }
+.theme-choix > p { margin: 5px 0 16px; font-size: 15px; color: var(--s-doux) }
+.theme-fermer { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--s-creux); color: var(--s-texte); cursor: pointer }
+.theme-fermer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+.theme-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.theme-carte { display: block; padding: 0; border: 0; border-radius: 20px; overflow: hidden; text-align: left; cursor: pointer; transition: transform .25s var(--ressort), box-shadow .2s }
+.theme-carte:hover { transform: translateY(-3px) }
+.theme-carte svg { width: 100%; height: auto }
+.theme-carte span { display: block; padding: 13px 16px; font-weight: 600; font-size: 16px }
+.theme-carte[data-choix="clair"] { background: #fff; color: #1D1D1F; box-shadow: inset 0 0 0 1px #E1E1E6, 0 0 0 1px #E1E1E6 }
+.theme-carte[data-choix="sombre"] { background: #17171A; color: #F5F5F7; box-shadow: 0 0 0 1px #17171A }
+.theme-carte:hover, .theme-carte:focus-visible { box-shadow: 0 0 0 3px var(--rouge-bouton) !important; outline: none }
+@media (max-width: 760px) {
+  .theme-choix { inset: auto 10px calc(10px + env(safe-area-inset-bottom)); width: auto; margin: 0; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .45), 0 0 0 1px var(--s-filet) }
+  .theme-choix h2 { font-size: 20px }
+  .theme-choix > p { margin: 4px 0 14px; font-size: 14px }
+  .theme-fermer { top: 12px; right: 12px }
+  .theme-cartes { gap: 10px }
+  .theme-carte { border-radius: 16px }
+  .theme-carte span { padding: 10px 12px; font-size: 15px }
+}
+@media (prefers-reduced-motion: reduce) { .theme-choix[open] { animation: none } }
+
 /* =====================================================================
-   LES PAPILLONS (2026-12-19) : assets/papillons.js
-   Le mode de fusion les fait passer derriere les lettres.
+   LE FIL ROUGE (2026-12-31, a la place des papillons) : assets/fil.js
+   Un trajet dessine dans les marges, le repere du logo au bout.
    ===================================================================== */
-.papillon { position: fixed; left: 0; top: 0; z-index: 55; pointer-events: none; mix-blend-mode: multiply; will-change: transform; --pa: #F2453A; --pa2: #B81C15 }
-.papillon-2 { --pa: #FF9A90; --pa2: #E8281E }
-.papillon-3 { --pa: #FFC07A; --pa2: #E8662A }
-[data-theme="sombre"] .papillon { mix-blend-mode: screen; --pa: #D93A2F; --pa2: #FFB4A8 }
-[data-theme="sombre"] .papillon-2 { --pa: #B5483F; --pa2: #FFD9D4 }
-[data-theme="sombre"] .papillon-3 { --pa: #B97A35; --pa2: #FFE0B0 }
-.papillon svg { width: 100%; height: auto; overflow: visible }
-.pa-aile { fill: var(--pa); stroke: var(--pa2); stroke-width: .9 }
-.pa-point { fill: var(--pa2) }
-.pa-corps { fill: none; stroke: #3A0E0B; stroke-width: 1.3; stroke-linecap: round }
-[data-theme="sombre"] .pa-corps { stroke: #FFD9D4 }
-.pa-g { transform-origin: 16px 15px; animation: pa-vol .17s ease-in-out infinite alternate }
-.papillon.fuite .pa-g { animation-duration: .08s }
-.papillon.pose .pa-g { animation-duration: 1.3s }
-@keyframes pa-vol { from { transform: scaleX(1) } to { transform: scaleX(.42) } }
-@media print { .papillon, .theme-choix { display: none } }
+.fil-hote { position: relative }
+.fil { position: absolute; inset: 0 auto auto 0; width: 100%; z-index: 3; pointer-events: none; overflow: visible }
+.fil path { fill: none; stroke: var(--rouge-icone); stroke-width: 2.5; stroke-linecap: round }
+.fil-repere { position: absolute; left: 0; top: 0; z-index: 4; width: 26px; margin: -34px 0 0 -13px; pointer-events: none; transform-origin: 50% 100%; will-change: transform; color: var(--rouge-icone) }
+.fil-repere svg { display: block; width: 100%; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .25)) }
+.fil-oeil { fill: var(--s-fond) }
+.fil-repere.arrive svg { animation: fil-arrive .7s var(--ressort) }
+@keyframes fil-arrive { 0% { transform: none } 35% { transform: translateY(-14px) } 70% { transform: scale(1.12, .86) } 100% { transform: none } }
+@media (max-width: 760px) { .fil path { stroke-width: 2 } .fil-repere { width: 16px; margin: -21px 0 0 -8px } }
+@media print { .fil, .fil-repere, .theme-choix { display: none } }
+
+/* Le bandeau photo sous les formules de l'accueil */
+.bandeau { padding: 0 0 clamp(20px, 2vw, 28px) }
+.bandeau-in { position: relative; display: grid; align-items: center; min-height: clamp(340px, 33vw, 440px); border-radius: 28px; overflow: hidden; background: #2A2826; color: #fff }
+.bandeau-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45% }
+.bandeau-in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 15, 17, .86) 0%, rgba(15, 15, 17, .66) 36%, rgba(15, 15, 17, 0) 66%) }
+.bandeau-texte { position: relative; z-index: 1; display: grid; gap: 16px; justify-items: start; max-width: 640px; padding: clamp(28px, 4vw, 60px) }
+.bandeau-texte h2 { font-size: clamp(27px, 2.7vw, 40px); line-height: 1.1; color: #fff }
+.bandeau-texte p { max-width: 44ch; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .88) }
+@media (max-width: 760px) {
+  .bandeau-in { min-height: 540px; align-items: end }
+  .bandeau-in img { height: 62%; object-position: 62% 60% }
+  .bandeau-in::after { background: linear-gradient(180deg, rgba(20, 20, 22, 0) 22%, #1A1A1C 60%) }
+}
 
 /* « Vous etes : » sous les services de l'accueil (n'avait aucun style) */
 .publics { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 36px }
@@ -1579,7 +1614,7 @@ html[data-theme="sombre"] {
 .formules-zone { padding: clamp(20px, 3vw, 40px) 0 clamp(40px, 6vw, 72px); scroll-margin-top: 70px }
 .formules-zone .tete { margin-bottom: clamp(24px, 3vw, 36px) }
 .formules-zone .tete .chapo { max-width: none }
-.formules-zone + .enveloppe .confiance { margin-top: 0 }
+.formules-zone + .enveloppe .confiance, .bandeau + .enveloppe .confiance { margin-top: 0 }
 .formules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch }
 .formule { display: flex; flex-direction: column; padding: clamp(26px, 2.6vw, 38px); background: var(--t-carte); border: 1px solid var(--t-carte-bord); border-radius: 26px }
 .formule-pro { border: 2px solid var(--rouge-bouton) }
