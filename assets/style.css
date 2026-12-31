@@ -1647,6 +1647,9 @@ html[data-theme="sombre"] {
 .bandeau-page { padding: clamp(18px, 2.4vw, 36px) 0 }
 .bandeau-texte .bandeau-titre { max-width: 15ch; font-family: var(--titre); font-size: clamp(26px, 2.5vw, 37px); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; color: #fff; text-wrap: balance }
 .bandeau-page .bandeau-in img { object-position: 50% 40% }
+/* Entre tablette et ordinateur, le texte s'arrete avant la photo */
+@media (min-width: 761px) { .bandeau-in .bandeau-texte { max-width: min(640px, 45%); padding-right: 0 } }
+@media (min-width: 761px) and (max-width: 1150px) { .bandeau-in::after { background: linear-gradient(90deg, #101114 44%, rgba(16, 17, 20, .35) 53%, rgba(16, 17, 20, 0) 64%) } }
 .guide-photo { width: 100%; max-width: 1100px; margin: clamp(20px, 3vw, 40px) auto 0; border-radius: 28px; overflow: hidden; background: #e9e9ec }
 .guide-photo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 40% }
 .guide-carte { overflow: hidden }
