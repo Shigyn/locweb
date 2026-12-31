@@ -18,7 +18,8 @@
   if (!vit || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ordi = vit.querySelector('.vit-ordi'), tel = vit.querySelector('.vit-tel');
   var legende = document.querySelector('[data-legende]');
-  var sites = JSON.parse(vit.getAttribute('data-vitrine'));
+  /* Deja melanges par la page (accueil.mjs), une fois par ouverture. */
+  var sites = window.LOCWEB_VITRINE || JSON.parse(vit.getAttribute('data-vitrine'));
   var DUREE = 3000;
 
   /* ---------- le telephone defile avec la page ---------- */

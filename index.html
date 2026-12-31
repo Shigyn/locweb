@@ -176,6 +176,22 @@
           <span class="vit-tel"><img src="/assets/realisations/nikkie-defile.webp" alt="" width="480" height="2724" decoding="async" data-defile></span>
         </a>
         <p class="vit-legende"><span data-legende><b>Nikkie Sushi</b>, place de la Madeleine à Béziers.</span> <a href="/galerie/">Voir nos autres clients</a></p>
+        <!--  L'ordre est tire au sort a chaque ouverture de la page, puis ne
+              bouge plus : les 8 clients passent tous avant qu'un revienne.
+              Fait ici, avant l'affichage, pour que le premier site aussi
+              soit au hasard sans qu'on en voie un autre une seconde.  -->
+        <script>
+        (function () {
+          var v = document.querySelector('[data-vitrine]'), l = JSON.parse(v.getAttribute('data-vitrine'));
+          for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; }
+          window.LOCWEB_VITRINE = l;
+          var s = l[0], o = v.querySelector('.vit-ordi img'), p = v.querySelector('.vit-tel img'), g = document.querySelector('[data-legende]');
+          if (o.getAttribute('src') === '/assets/' + s.ordi + '.webp') return;
+          o.src = '/assets/' + s.ordi + '.webp'; o.alt = 'Le site de ' + s.nom + ', créé par LocWeb';
+          p.removeAttribute('height'); p.src = '/assets/' + s.tel + '.webp';
+          g.firstChild.textContent = s.nom; g.lastChild.textContent = ', ' + s.suite + '.';
+        })();
+        </script>
       </div>
     </div>
   </section>
@@ -650,6 +666,6 @@
 <script src="/assets/site.js?v=6" defer></script>
 <script src="/assets/mesure.js?v=2" defer></script>
 <script src="/assets/papillons.js?v=1" defer></script>
-<script src="/assets/vitrine.js?v=3" defer></script>
+<script src="/assets/vitrine.js?v=4" defer></script>
 </body>
 </html>
