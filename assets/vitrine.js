@@ -1,10 +1,11 @@
 /* =====================================================================
    LOCWEB : les sites de clients en haut de l'accueil.
 
-   1. Le site change toutes les 5 secondes (Nicolas, 2026-12-31). Les
+   1. Le site change toutes les 3 secondes (Nicolas, 2026-12-31). Les
       images suivantes ne se chargent qu'une fois la page prete, une a
-      une : l'accueil s'ouvre aussi vite qu'avant. Le relais s'arrete
-      sous la souris ou le clavier, hors de l'ecran et onglet cache.
+      une : l'accueil s'ouvre aussi vite qu'avant. Le relais continue
+      quand on a fait defiler plus bas (sa demande) ; il ne s'arrete que
+      sous la souris ou le clavier, et onglet cache.
    2. Dans le telephone, le site defile au rythme ou le visiteur fait
       defiler la page.
 
@@ -18,7 +19,7 @@
   var ordi = vit.querySelector('.vit-ordi'), tel = vit.querySelector('.vit-tel');
   var legende = document.querySelector('[data-legende]');
   var sites = JSON.parse(vit.getAttribute('data-vitrine'));
-  var DUREE = 5000;
+  var DUREE = 3000;
 
   /* ---------- le telephone defile avec la page ---------- */
   var prevu = false;
@@ -58,7 +59,7 @@
   }
   sites[0].pret = Promise.resolve();
 
-  var n = 0, visible = true, arret = false, occupe = false;
+  var n = 0, arret = false, occupe = false;
   function montrer(site, oui) {
     site.images.forEach(function (i) {
       i.classList.toggle('vit-cache', !oui);
@@ -66,7 +67,7 @@
     });
   }
   function suivant() {
-    if (arret || !visible || document.hidden || occupe) return;
+    if (arret || document.hidden || occupe) return;
     var s = sites[(n + 1) % sites.length];
     occupe = true;
     charger(s).then(function () {
@@ -88,9 +89,6 @@
 
   ['mouseenter', 'focusin'].forEach(function (e) { vit.addEventListener(e, function () { arret = true; }); });
   ['mouseleave', 'focusout'].forEach(function (e) { vit.addEventListener(e, function () { arret = false; }); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (l) { visible = l[l.length - 1].isIntersecting; }).observe(vit);
-  }
   function demarrer() {
     setTimeout(function () { charger(sites[1]).catch(function () {}); }, 1500);
     setInterval(suivant, DUREE);
