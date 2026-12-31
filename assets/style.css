@@ -1521,16 +1521,16 @@ html[data-theme="sombre"] {
 
 /* Le bandeau photo sous les formules de l'accueil */
 .bandeau { padding: 0 0 clamp(20px, 2vw, 28px) }
-.bandeau-in { position: relative; display: grid; align-items: center; min-height: clamp(340px, 33vw, 440px); border-radius: 28px; overflow: hidden; background: #2A2826; color: #fff }
-.bandeau-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45% }
-.bandeau-in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 15, 17, .86) 0%, rgba(15, 15, 17, .66) 36%, rgba(15, 15, 17, 0) 66%) }
+.bandeau-in { position: relative; display: grid; align-items: center; min-height: clamp(340px, 33vw, 440px); border-radius: 28px; overflow: hidden; background: #101114; color: #fff }
+.bandeau-in img { position: absolute; inset: 0 0 0 auto; width: 62%; height: 100%; object-fit: cover; object-position: 0 40% }
+.bandeau-in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #101114 38%, rgba(16, 17, 20, .3) 46%, rgba(16, 17, 20, 0) 56%) }
 .bandeau-texte { position: relative; z-index: 1; display: grid; gap: 16px; justify-items: start; max-width: 640px; padding: clamp(28px, 4vw, 60px) }
 .bandeau-texte h2 { font-size: clamp(27px, 2.7vw, 40px); line-height: 1.1; color: #fff }
 .bandeau-texte p { max-width: 44ch; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .88) }
 @media (max-width: 760px) {
   .bandeau-in { min-height: 540px; align-items: end }
-  .bandeau-in img { height: 62%; object-position: 62% 60% }
-  .bandeau-in::after { background: linear-gradient(180deg, rgba(20, 20, 22, 0) 22%, #1A1A1C 60%) }
+  .bandeau-in img { width: 100%; height: 62%; object-position: 24% 50% }
+  .bandeau-in::after { background: linear-gradient(180deg, rgba(16, 17, 20, 0) 24%, #101114 61%) }
 }
 
 /* « Vous etes : » sous les services de l'accueil (n'avait aucun style) */
