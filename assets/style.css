@@ -1590,6 +1590,9 @@ html[data-theme="sombre"] {
 .formule-prix { display: flex; align-items: baseline; gap: 10px; margin-top: 20px }
 .formule-prix b { font-family: var(--titre); font-weight: 600; font-size: clamp(54px, 5vw, 72px); letter-spacing: -.05em; line-height: 1; color: var(--rouge-texte) }
 .formule-prix span { font-size: 17px; color: var(--t-doux) }
+.formule-prix s { font-family: var(--titre); font-weight: 600; font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.03em; color: var(--t-doux); text-decoration-thickness: 2px; text-decoration-color: var(--rouge-texte); white-space: nowrap }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.formules-note { margin-top: 18px; text-align: center; font-size: 14.5px; color: var(--t-doux) }
 .formule-creation { margin-top: 10px; font-size: 15.5px; color: var(--t-doux) }
 .formule .bt { margin-top: 22px; justify-content: center; text-align: center }
 .formule-plus { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--t-filet); font-weight: 600; font-size: 16px }
