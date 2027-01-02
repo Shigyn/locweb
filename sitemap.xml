@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://locweb.fr/guides/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -281,15 +281,21 @@
   </url>
   <url>
     <loc>https://locweb.fr/guides/combien-de-temps-apparaitre-sur-google/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://locweb.fr/assets/photos/attendre-devant-ordinateur.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/mentions-legales-site-artisan/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://locweb.fr/assets/photos/signature-document-entreprise.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://locweb.fr/guides/adresse-email-professionnelle-nom-de-domaine/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://locweb.fr/assets/photos/mains-ordinateur-email.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://locweb.fr/guides/formulaire-de-contact-aucune-demande/</loc>
@@ -380,7 +386,7 @@
   </url>
   <url>
     <loc>https://locweb.fr/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>1.0</priority>
   </url>
 </urlset>
